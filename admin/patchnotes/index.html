@@ -1,0 +1,106 @@
+<!doctype html><html lang="fr"><head><meta name="robots" content="noindex, nofollow"><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LDR1 — Patch notes</title><style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--ldr-bg);color:var(--ldr-text);}*{box-sizing:border-box;}body{margin:0;background:var(--ldr-flat-decor-006, radial-gradient(ellipse at 30% 0%,var(--ldr-panel),var(--ldr-bg) 65%));min-height:100vh;}main{max-width:1020px;margin:0 auto;padding:32px 18px 70px;}.panel{padding:22px;border-radius:17px;border:1px solid var(--ldr-edge);background:color-mix(in srgb, var(--ldr-panel) 91.0%, transparent);margin:18px 0;box-shadow:0 10px 24px color-mix(in srgb, var(--ldr-glow) 26.7%, transparent);}h1{font-size:clamp(27px,4vw,39px);margin:0 0 7px;}h2{font-size:21px;margin:0 0 14px;}.sub{color:var(--ldr-text);line-height:1.55;}.eyebrow{color:var(--ldr-accent);letter-spacing:.14em;font-size:12px;font-weight:800;}.formrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;}.formrow.two{grid-template-columns:repeat(2,minmax(0,1fr));}label{display:block;color:var(--ldr-text);font-size:13px;font-weight:750;margin:0 0 8px;}input,select,textarea{width:100%;padding:12px;border:1px solid var(--ldr-edge);border-radius:10px;background:var(--ldr-bg);color:white;font:inherit;}textarea{min-height:200px;resize:vertical;line-height:1.5;}button{cursor:pointer;background:var(--ldr-soft);color:white;border:1px solid var(--ldr-edge);padding:11px 15px;border-radius:10px;font-weight:750;font-size:14px;}button:hover{background:var(--ldr-soft);}button:disabled{opacity:.55;cursor:not-allowed;}.secondary{background:var(--ldr-panel);}.danger{background:#571c35;border-color:#e66a82;}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0;}.notice{padding:13px 15px;border:1px solid var(--ldr-edge);border-radius:10px;background:var(--ldr-panel-deep);color:var(--ldr-text);white-space:pre-wrap;margin:16px 0;}.notice.error{border-color:#e66a82;color:#ffb5c3;}.notice.good{border-color:#5bbd96;color:var(--ldr-text);}.muted{color:var(--ldr-muted);font-size:13px;line-height:1.6;}.event{padding:13px 15px;border:1px solid var(--ldr-edge);border-radius:12px;background:var(--ldr-panel-deep);margin:9px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;}.event strong{color:var(--ldr-text);}.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;}.groups h3{margin:0 0 9px;}.group-card{padding:13px;background:var(--ldr-panel-deep);border:1px solid var(--ldr-edge);border-radius:12px;}.hidden{display:none!important;}.status{font-size:13px;color:var(--ldr-text);}.admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}.admin-top p{margin:0;}.admin-lang{display:flex;align-items:center;gap:10px;}.admin-lang label{margin:0;}.admin-lang select{width:auto;min-width:145px;padding:8px;}.admin-top .admin-lang{order:2;}html[dir="rtl"] .admin-top .admin-lang{order:2;}@media(max-width:700px){.formrow,.formrow.two,.groups{grid-template-columns:1fr;}main{padding:20px 12px;}.panel{padding:15px;}.event{align-items:flex-start;}} 
+.train-module-links{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0;}.train-module-links a{display:inline-block;text-decoration:none;padding:12px 18px;border:1px solid var(--ldr-edge);border-radius:12px;background:var(--ldr-panel);color:var(--ldr-text);font-weight:750;}.train-module-links a:hover{background:var(--ldr-soft);}#audit-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}#audit-list summary{cursor:pointer;overflow-wrap:anywhere}#audit-list .panel{padding:14px}#audit-list .muted{overflow-wrap:anywhere}.audit-heading{font-size:13px;font-weight:650}.audit-diff{display:grid;gap:8px;margin:12px 0}.audit-subject{font-size:17px}.audit-change{padding:8px 0;border-top:1px solid var(--ldr-edge)}.audit-change>strong{font-size:14px}.audit-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:5px}.audit-values small{color:var(--ldr-muted)}.audit-values div{overflow-wrap:anywhere;white-space:pre-wrap}.audit-values .old{color:#f28b98}.audit-values .new{color:#65c995}.audit-footer{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--ldr-edge);padding-top:10px}.audit-footer details{flex:1 1 160px;min-width:0}.audit-footer details[open]{flex-basis:100%}.audit-footer button{min-height:44px}.audit-member-meta{margin:0;color:var(--ldr-muted)}#audit-controls>*{min-width:0}@media(max-width:500px){#audit-controls{grid-template-columns:minmax(0,1fr)}#audit-list .panel{padding:12px}} 
+#audit-list .audit-values{max-width:850px;gap:16px} #audit-list{font-size:1rem}
+.patch-release{border-bottom:1px solid var(--ldr-edge);padding:16px 0}.patch-release:last-child{border:0}.patch-release summary{cursor:pointer;font-weight:750;color:var(--ldr-text);overflow-wrap:anywhere}.patch-range{font-size:.8rem;color:var(--ldr-muted);margin:8px 0}.patch-release li{margin:8px 0;line-height:1.55}.patch-release p{line-height:1.55}.patch-release ul{padding-inline-start:24px} </style><script src="/scripts/vendor/supabase-js-2.120.0.js"></script><script src="supabase-config.js?v=2.1.17&r=final"></script><script src="/scripts/core/ldr1-db.js?v=2.1.17&r=activity-1"></script><script src="/scripts/core/ldr1-language.js?v=2.1.17&r=3"></script><script src="/scripts/admin/ldr1-r4-auth.js?v=2.1.17&r=lot-a-recette-1"></script><style id="ldr1-unified-admin-navigation">
+/* Barre identique sur les quatre écrans d'administration. */
+.ldr1-admin-tabs{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 20px!important;padding:0!important;min-height:44px;background:transparent!important;border:0!important;box-shadow:none!important;}
+.ldr1-admin-tabs a{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px;padding:10px 15px!important;border:1px solid var(--ldr-edge)!important;border-radius:10px!important;background:var(--ldr-panel)!important;color:var(--ldr-text)!important;text-decoration:none!important;font:700 13px/1.35 system-ui,-apple-system,Segoe UI,sans-serif!important;white-space:nowrap;box-shadow:none!important;transition:background .15s,border-color .15s;}
+.ldr1-admin-tabs a:hover{background:var(--ldr-soft)!important;border-color:var(--ldr-edge)!important;}
+.ldr1-admin-tabs a.active,.ldr1-admin-tabs a[aria-current="page"]{background:var(--ldr-soft)!important;border-color:var(--ldr-edge)!important;color:white!important;}
+.ldr1-admin-tabs a.hidden{display:none!important;}
+/* Le formulaire facultatif de changement de son propre mot de passe n'est plus affiché. */
+#admin-my-password,#member-my-password,#train-my-password{display:none!important;}
+@media(max-width:600px){.ldr1-admin-tabs{gap:7px;}.ldr1-admin-tabs a{padding:9px 11px!important;white-space:normal;text-align:center;}}
+</style><link rel="stylesheet" href="/styles/ldr1-admin-navigation.css?v=2.1.17&r=5"><link rel="stylesheet" href="/styles/ldr1-themes.css?v=2.1.17&r=3"><script src="/scripts/core/ldr1-version.js?v=2.1.17&r=3"></script><script src="/scripts/members/ldr1-member-views.js?v=2.1.17&r=5"></script><link rel="stylesheet" href="/styles/ldr1-shell.css?v=2.1.17"><link rel="stylesheet" href="/styles/ldr1-design-system.css?v=2.1.17"><script src="/scripts/core/ldr1-portal-entry.js?v=2.1.17"></script></head><body data-admin-screen="patchnotes"><main><div class="admin-top ldr1-admin-utility"><div class="ldr1-admin-left"><a class="ldr1-admin-return" href="/admin/">← LDR1 Administration</a></div><div class="ldr1-admin-right"><div class="admin-lang"><label for="admin-lang"><span>Langue</span></label><select id="admin-lang" aria-label="Langue"><option value="auto">🌐 Auto</option><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="pt">Português</option><option value="pl">Polski</option><option value="ro">Română</option><option value="cs">Čeština</option><option value="ar">العربية</option><option value="sr">🇷🇸 Srpski</option><option value="ko">🇰🇷 한국어</option></select></div></div></div><p class="eyebrow">PUNK DEVILS · LDR1</p><h1><span class="ldr-decorative-icon" aria-hidden="true">📝</span> Patch notes</h1><p class="sub"></p><div class="notice" id="status" role="status" aria-live="polite">Connexion…</div><section class="panel hidden" id="login"><h2>Connexion administrateur</h2><form id="login-form"><div class="formrow two"><label>Identifiant<input id="email" autocomplete="username" required></label><label>Mot de passe<input id="password" type="password" autocomplete="current-password" required></label></div><div class="actions"><button type="submit">Se connecter</button></div></form></section><section id="admin-change-password" class="panel hidden"></section><div id="dashboard" class="hidden"><section id="admin-administrators-panel" class="panel"><div class="actions"><button id="patch-version" type="button" aria-pressed="true">Chronologie</button><button id="patch-feature" type="button" aria-pressed="false">Par fonctionnalité</button></div><div id="patch-list" role="region"></div></section><div class="actions"><span class="status" id="account"></span><button type="button" class="secondary" id="logout">Se déconnecter</button></div></div></main><script>
+
+'use strict';
+const $=id=>document.getElementById(id),db=window.LDR1_DB,api=db?.client;
+const show=(id,on=true)=>$(id).classList.toggle('hidden',!on);
+const labels={fr:['Notes de version','Historique des modifications (en français).','Connectez-vous avec un compte administrateur.','Historique chargé.','Se déconnecter'],en:['Patch notes','Release history (in French).','Sign in with an administrator account.','Release history loaded.','Sign out'],ko:["패치 노트","업데이트 내역.","관리자 계정으로 로그인하세요.","업데이트 내역을 불러왔습니다.","로그아웃"],"sr":["Beleške o izdanjima","Istorija izdanja.","Potpiši se sa administratorskim računom.","Pusti istoriju učitanu.","Odjavi se"],de:['Versionshinweise','Versionsverlauf (auf Französisch).','Als Administrator anmelden.','Versionsverlauf geladen.','Abmelden'],es:['Notas de versión','Historial de versiones (en francés).','Inicia sesión como administrador.','Historial cargado.','Cerrar sesión'],pt:['Notas de versão','Histórico de versões (em francês).','Entre como administrador.','Histórico carregado.','Sair'],pl:['Informacje o wersji','Historia wersji (po francusku).','Zaloguj się jako administrator.','Historia załadowana.','Wyloguj'],ro:['Note de versiune','Istoricul versiunilor (în franceză).','Conectează-te ca administrator.','Istoric încărcat.','Deconectare'],cs:['Poznámky k vydání','Historie verzí (ve francouzštině).','Přihlaste se jako správce.','Historie načtena.','Odhlásit se'],ar:['ملاحظات الإصدار','سجل الإصدارات (بالفرنسية).','سجل الدخول كمسؤول.','تم تحميل السجل.','تسجيل الخروج']};
+const patchLabels={"fr": ["Chronologie", "Par fonctionnalité", "Versions concernées : {from} à {to}", "Historique des modifications."], "en": ["Timeline", "By feature", "Versions covered: {from} to {to}", "Release history."],ko:["시간순", "기능별", "대상 버전: {from} ~ {to}", "업데이트 내역."],"sr":["Hronologija","Po funkcijama","Verzija naslovnica: {from} na {to}","Istorija izdanja."], "de": ["Chronologie", "Nach Funktion", "Betroffene Versionen: {from} bis {to}", "Versionsverlauf."], "es": ["Cronología", "Por función", "Versiones incluidas: {from} a {to}", "Historial de cambios."], "pt": ["Cronologia", "Por funcionalidade", "Versões abrangidas: {from} a {to}", "Histórico de alterações."], "pl": ["Chronologia", "Według funkcji", "Objęte wersje: {from} do {to}", "Historia zmian."], "ro": ["Cronologie", "Pe funcționalități", "Versiuni incluse: {from} până la {to}", "Istoricul modificărilor."], "cs": ["Chronologie", "Podle funkcí", "Zahrnuté verze: {from} až {to}", "Historie změn."], "ar": ["التسلسل الزمني", "حسب الميزة", "الإصدارات المشمولة: من {from} إلى {to}", "سجل التغييرات."]};
+let state=2;function patchLanguage(){
+ const selected=window.LDR1_LANG?.get()||'auto';
+ const locale=selected==='auto'?navigator.language.split('-')[0]:selected;
+ return Object.hasOwn(patchLabels,locale)?locale:'fr';
+}
+function translate(){
+ const locale=patchLanguage(), w=labels[locale], local=patchLabels[locale];
+ document.documentElement.lang=locale;document.documentElement.dir=locale==='ar'?'rtl':'ltr';
+ document.querySelector('h1').textContent='📝 '+w[0];document.querySelector('#login h2').textContent=window.LDR1_MEMBER_VIEWS.text(17,locale);document.querySelector('.sub').textContent=local[3];
+ $('patch-version').textContent=local[0];$('patch-feature').textContent=local[1];
+ $('logout').textContent=w[4];if(state)$('status').textContent=state===2?window.LDR1_MEMBER_VIEWS.text(17,locale):w[state];
+}
+function notice(s){state=0;$('status').textContent=s;}
+function patchText(node,text){
+ if(node.closest('[dir="rtl"]')){
+  const tokens=text.split(/([A-Za-z0-9][A-Za-z0-9_.+%-]*(?:\s*→\s*[A-Za-z0-9][A-Za-z0-9_.+%-]*)?)/g);
+  for(const [index,token] of tokens.entries()){
+   if(index%2===0){node.append(token);continue;}
+   const isolate=document.createElement('bdi');isolate.dir='ltr';isolate.textContent=token;node.append(isolate);
+  }
+ }else node.append(text);
+}
+function render(doc){
+ const root=$('patch-list');root.replaceChildren();if(!doc)return;
+ root.lang=doc.locale;root.dir=doc.locale==='ar'?'rtl':'ltr';
+ let section=root,ul=null;
+ for(const line of doc.markdown.split(/\r?\n/)){
+  if(line.startsWith('# ')){root.setAttribute('aria-label',line.slice(2));continue;}
+  if(line.startsWith('## ')){
+   section=document.createElement('details');section.className='patch-release';
+   section.open=root.querySelector('details')===null;root.append(section);
+   const title=document.createElement('summary');section.append(title);
+   const heading=line.slice(3).replace(/---/g,'—');
+   const range=heading.match(/^((?:v[\d.]+|Tactical V\d+)) → ((?:v[\d.]+|V\d+)) — (.+)$/);
+   patchText(title,range?(range[1].startsWith('Tactical')?'Tactical ':'')+range[2]+' — '+range[3]:heading);
+   if(range){
+    const meta=document.createElement('p');meta.className='patch-range';section.append(meta);
+    patchText(meta,patchLabels[doc.locale][2].replace('{from}',range[1]).replace('{to}',range[2]));
+   }
+   ul=null;
+  }else if(/^[-]\s+/.test(line)){
+   if(!ul){ul=document.createElement('ul');section.append(ul);}
+   const li=document.createElement('li');ul.append(li);patchText(li,line.replace(/^[-]\s+/,''));
+  }else if(/^\s+\S/.test(line)&&ul?.lastElementChild){
+   patchText(ul.lastElementChild,' '+line.trim());
+  }else if(line.trim()&&!line.startsWith('#')){
+   ul=null;const p=document.createElement('p');section.append(p);patchText(p,line.replace(/\*\*/g,''));
+  }
+ }
+}
+const patchFiles=['CHANGELOG_LDR1.md','CHANGELOG_FONCTIONNALITES.md'];
+let patchMode=0,patchDocs=[],patchRequest=0,patchAuthorized=false;
+function switchPatch(mode){
+ patchMode=mode;render(patchDocs[mode]);
+ $('patch-version').setAttribute('aria-pressed',String(mode===0));
+ $('patch-feature').setAttribute('aria-pressed',String(mode===1));
+}
+$('patch-version').onclick=()=>switchPatch(0);
+$('patch-feature').onclick=()=>switchPatch(1);
+async function fetchPatch(file,locale){
+ const path=locale==='fr'?file:'changelogs/'+locale+'/'+file;
+ const response=await fetch(path+'?v='+window.LDR1_VERSION,{cache:'no-cache'});
+ if(!response.ok)throw Error('Patch notes: HTTP '+response.status);
+ const markdown=await response.text();
+ if(!markdown.startsWith('# LDR1 — ')||!/^## /m.test(markdown))throw Error('Patch notes: '+file);
+ return {markdown,locale};
+}
+async function loadPatchDocs(){
+ const locale=patchLanguage(),request=++patchRequest;
+ try{
+  const docs=await Promise.all(patchFiles.map(async file=>{
+   try{return await fetchPatch(file,locale);}
+   catch(error){if(locale==='fr')throw error;return fetchPatch(file,'fr');}
+  }));
+  if(request===patchRequest){patchDocs=docs;switchPatch(patchMode);state=3;translate();}
+ }catch(error){if(request===patchRequest)notice(error.message);}
+}
+function refreshPatchLanguage(){
+ translate();
+ if(patchAuthorized)void loadPatchDocs();
+}
+let authRequest=0;
+async function authorize(){const revision=++authRequest;patchAuthorized=false;++patchRequest;show('dashboard',false);show('login',false);try{if(!db?.enabled)throw Error('Supabase non configuré.');const {data:{user},error}=await api.auth.getUser();if(revision!==authRequest)return;if(error||!user){show('login');state=2;translate();return}const identity=await window.LDR1_R4_AUTH.status();const check=await api.rpc('ldr1_has_member_access');if(revision!==authRequest)return;if(identity?.must_change_password){window.location.replace('/members/');return}if(check.error||check.data!==true){window.location.replace('/members/');return}const profile=await api.rpc('ldr1_my_member_profile');if(revision!==authRequest)return;patchAuthorized=true;await loadPatchDocs();if(revision!==authRequest)return;$('account').textContent=identity?.nickname||profile.data?.[0]?.nickname||'';show('dashboard')}catch(e){if(revision===authRequest)notice(window.LDR1_MEMBER_VIEWS.text(16,patchLanguage()))}}
+$('login-form').addEventListener('submit',async e=>{e.preventDefault();try{await window.LDR1_R4_AUTH.login($('email').value.trim(),$('password').value,e.submitter,true);$('password').value='';await authorize()}catch(e){notice(e.message)}});$('logout').onclick=async()=>{await api.auth.signOut();location.reload()};$('admin-lang').addEventListener('change',()=>setTimeout(refreshPatchLanguage,0));window.addEventListener('storage',e=>{if(e.key==='ldr1_language')refreshPatchLanguage()});translate();authorize();api?.auth.onAuthStateChange?.(event=>{if(event==='SIGNED_OUT')setTimeout(authorize,0)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)void authorize()});
+</script><script src="/scripts/core/ldr1-themes.js?v=2.1.17&r=3"></script><script src="/scripts/events/ldr1-clock.js?v=2.1.17&r=5"></script><script src="/scripts/core/ldr1-portal-routes.js?v=2.1.17"></script><script src="/scripts/admin/ldr1-admin-navigation.js?v=2.1.17&r=profile"></script></body></html>

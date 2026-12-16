@@ -1,0 +1,931 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex, nofollow"><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LDR1 | Desert Storm — Prototype</title><style>
+:root{color-scheme:dark;--bg:var(--ldr-bg);--card:var(--ldr-panel);--card2:var(--ldr-soft);--edge:var(--ldr-edge);--pink:var(--ldr-accent);--txt:var(--ldr-text);--sub:var(--ldr-muted);--good:#81d9b8;}*{box-sizing:border-box;}body{margin:0;background:var(--ldr-flat-decor-009, radial-gradient(circle at 70% 0%,var(--ldr-panel),transparent 45%),var(--bg));color:var(--txt);font:14px/1.45 system-ui,Segoe UI,sans-serif;}header.ds-header{text-align:center;padding:20px max(20px,calc((100vw - 1500px)/2));border-bottom:1px solid var(--ldr-edge);background:var(--ldr-panel-deep);}header.ds-header h1{margin:0;font-size:23px;}header.ds-header p{margin:4px 0 0;color:var(--sub);}main{padding:20px;max-width:1540px;margin:auto;}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;}.chip,button,select,input{font:inherit;border:1px solid var(--edge);background:var(--ldr-panel);color:var(--txt);border-radius:9px;padding:9px 12px;}.chip{color:var(--sub);}button{cursor:pointer;}button:hover{background:var(--ldr-soft);}button.active{background:var(--ldr-soft);border-color:var(--ldr-edge);}button.primary{background:var(--ldr-soft);}button.danger{border-color:#9c4e67;}input{min-width:0;}select{max-width:100%;}.layout{display:grid;grid-template-columns:280px minmax(380px,1fr) 315px;gap:14px;align-items:start;}.panel{background:var(--ldr-flat-decor-010, linear-gradient(140deg,var(--ldr-panel),var(--ldr-panel-deep)));border:1px solid var(--edge);border-radius:15px;padding:15px;min-width:0;}h2{font-size:16px;margin:0 0 11px;}h3{font-size:14px;margin:0 0 6px;}.hint{font-size:12px;color:var(--sub);}.stats{color:var(--sub);font-size:12px;margin:12px 0;}.roster{display:flex;flex-direction:column;gap:7px;max-height:62vh;overflow:auto;}.player{display:flex;gap:6px;align-items:center;background:var(--ldr-panel-deep);border:1px solid var(--ldr-edge);padding:8px;border-radius:9px;cursor:grab;}.player strong{flex:1;overflow-wrap:anywhere;}.player small{color:var(--sub);}.roster-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;}.roster-heading h2{margin:0;}.roster-title{display:flex;align-items:center;gap:8px;min-width:0}.roster-count{display:inline-flex;align-items:center;justify-content:center;min-width:24px;padding:2px 7px;font-size:11px;font-weight:700;line-height:1.45;white-space:nowrap;background:var(--ldr-soft);color:var(--ldr-text);border:1px solid var(--ldr-edge);border-radius:999px}.roster-reset{font-size:11px;padding:6px 9px;color:var(--ldr-text);white-space:nowrap;}.remove-player{flex:0 0 auto;padding:3px 8px;line-height:1.3;font-size:17px;color:var(--ldr-text);background:var(--ldr-panel);border-color:var(--ldr-edge);border-radius:7px;cursor:pointer;}.remove-player:hover{background:var(--ldr-soft);}.remove-player:focus-visible,.roster-reset:focus-visible{outline:2px solid var(--ldr-edge);outline-offset:2px;}.player.selected{outline:2px solid var(--ldr-edge);}.player.assigned{opacity:.55;}.row{display:flex;gap:6px;}.row input{flex:1;width:40px;}.reserve-zone{margin-top:14px;min-height:96px;border-style:solid;border-color:var(--ldr-edge);background:var(--ldr-panel);}.reserve-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}.reserve-heading strong{font-size:15px;}.reserve-zone .items{min-height:27px;}.dual-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}.phase-card{background:var(--ldr-panel-deep);border:1px solid var(--ldr-edge);border-radius:13px;padding:12px;min-width:0;}.phase-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}.phase-heading h3{margin:0;color:var(--ldr-muted);font-size:15px;}.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}.phase-actions{margin-top:10px;}.carryover{margin-top:10px;padding:11px;border:1px dashed var(--ldr-edge);border-radius:12px;background:var(--ldr-panel-deep);}.carryover h4{margin:0 0 8px;font-size:13px;color:var(--ldr-text);}.carryover .carry-item{font-size:12px;padding:4px 0;color:var(--txt);}.carryover small{color:var(--sub);}.carryover .none{font-size:12px;color:var(--sub);}.zone{min-width:0;}.zone{background:var(--ldr-panel-deep);border:1px dashed var(--ldr-edge);border-radius:12px;padding:11px;min-height:110px;}.zone:hover,.zone.over{background:var(--ldr-panel);border-color:var(--pink);}.zone strong{display:block;color:var(--ldr-text);}.zone .items{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;min-height:34px;}.token{background:var(--ldr-soft);border:1px solid var(--ldr-edge);border-radius:7px;padding:5px 7px;font-size:12px;cursor:pointer;}.token:hover{background:var(--ldr-soft);}.zone em{color:var(--sub);font-size:12px;}.phase{font-weight:bold;color:var(--ldr-accent);}.note{margin-top:12px;color:var(--sub);font-size:12px;}.side-actions{display:grid;gap:8px;}textarea{width:100%;height:330px;resize:vertical;background:var(--ldr-panel-deep);border:1px solid var(--edge);border-radius:9px;padding:10px;color:var(--txt);font:13px/1.55 ui-monospace,Consolas,monospace;}.section{border-top:1px solid var(--ldr-edge);margin-top:14px;padding-top:12px;}.footer{margin-top:15px;color:var(--sub);font-size:12px;}.pill{display:inline-block;padding:3px 8px;border-radius:15px;background:var(--ldr-soft);color:var(--ldr-text);font-size:12px;}@media(max-width:1390px){.layout{grid-template-columns:250px minmax(0,1fr);}.side{grid-column:1/-1;}}@media(max-width:980px){.dual-board{grid-template-columns:1fr;}}@media(max-width:680px){main{padding:10px;}.layout{grid-template-columns:1fr;}.side{grid-column:auto;}.board{grid-template-columns:1fr 1fr;}.toolbar{gap:5px;}.toolbar button{font-size:12px;padding:8px;}}
+
+/* On narrow screens the plan is stacked below the roster; on wide screens it stays side by side. */
+
+/* Decorative emblems independent of translated title and theme. */
+.ds-phase-title{display:inline-flex;align-items:center;gap:8px;line-height:1.35;}
+.ds-phase-emblem{width:24px;height:24px;flex:none;color:var(--ldr-accent);overflow:visible;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2));}
+[data-ldr-theme="contrast"] .ds-phase-emblem{filter:none;}
+
+/* Desert Storm: original game-style emojis for objectives and shared groups. */
+.ds-zone-emoji {display:inline-flex;vertical-align:-.15em;align-items:center;justify-content:center;width:1.35em;min-width:1.35em;height:1.25em;margin-right:.27em;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-variant-emoji:emoji;font-size:1.12em;font-weight:400;filter:none!important;}
+
+.ds-building-icon{display:inline-block;width:48px;height:48px;object-fit:contain;vertical-align:middle;margin-inline-end:6px;flex:none;}
+.carry-item .ds-building-icon{width:34px;height:34px;}
+.zone > .ds-zone-heading{display:flex;align-items:center;gap:6px;min-width:0;}
+.ds-zone-heading .ds-building-icon{margin-inline-end:0;flex:0 0 48px;}
+.ds-zone-label{display:block;flex:1;min-width:0;overflow-wrap:break-word;}
+/* DS controls arranged around the board, preserving the existing three-column layout. */
+.assignments-column{min-width:0;display:flex;flex-direction:column;gap:12px;}
+.ds-assignment-toolbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:0;padding:0 6px;}
+.ds-image-export{display:flex;flex-direction:column;gap:9px;margin-top:12px;padding-top:12px;border-top:1px solid var(--edge);}
+.ds-image-language{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;}
+.ds-image-language label{color:var(--sub);font-size:12px;}
+.ds-image-language select{flex:1;min-width:120px;max-width:210px;}
+.ds-image-export > button{width:100%;}
+@media(max-width:680px){.ds-assignment-toolbar{justify-content:center;}}
+
+/* DS: alignment controlled by grid rows rather than visual margins. */
+.layout {
+  grid-template-areas:
+    "ds-actions ds-actions ds-actions"
+    "ds-players ds-assignments ds-orders";
+  row-gap: 12px;
+}
+.assignments-column { display: contents; }
+.ds-assignment-toolbar { grid-area: ds-actions; min-width: 0; }
+.layout > .panel:first-child { grid-area: ds-players; }
+#assignmentsPanel { grid-area: ds-assignments; }
+.layout > .side { grid-area: ds-orders; }
+/* Image export is the main action; text copy is secondary. */
+.ds-image-export button.primary {
+  background: var(--ldr-accent);
+  color: var(--ldr-on-accent, #ffffff);
+  border-color: var(--ldr-accent);
+  font-weight: 700;
+}
+.ds-image-export button.primary:hover { filter: brightness(1.09); }
+@media (max-width:1390px) {
+  .layout {
+    grid-template-areas:
+      "ds-actions ds-actions"
+      "ds-players ds-assignments"
+      "ds-orders ds-orders";
+  }
+  .layout > .side { grid-column: auto; }
+}
+@media (max-width:680px) {
+  .layout {
+    grid-template-areas:
+      "ds-actions"
+      "ds-players"
+      "ds-assignments"
+      "ds-orders";
+  }
+}
+
+/* Explicitly distinguish manual assignments, unassigned players and holding. */
+.ds-player-status{display:inline-flex;align-items:center;justify-content:center;min-width:1.15em;font-size:1.08em;font-weight:900;line-height:1;vertical-align:-.05em;}
+.ds-player-status--assigned{color:#3ad58f;}
+.ds-player-status--unassigned{color:#fa7381;}
+.ds-player-status--holding{color:#ffc86b;}
+.ds-status-legend{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:11px;color:var(--sub);}
+.player small{white-space:nowrap;flex-shrink:0;}
+.player strong{min-width:0;overflow-wrap:anywhere;}
+.ds-player-status{min-width:2.5em;font-size:1em;}
+.ds-status-legend .ds-player-status{min-width:1em;}
+
+/* Private-copy DS sharing dialog */
+.ds-share-dialog[hidden]{display:none!important}
+.ds-share-dialog{position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.ds-share-card{position:relative;width:min(100%,520px);box-sizing:border-box;max-height:85dvh;overflow:auto;background:var(--ldr-panel,#20252e);border:1px solid var(--ldr-edge,#59616d);border-radius:16px;padding:24px;color:var(--ldr-text,#fff);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.ds-share-card h2{margin:0 36px 12px 0;font-size:1.2rem}.ds-share-card p{line-height:1.55}.ds-share-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.ds-share-x{position:absolute;top:10px;right:10px;padding:5px 11px}.ds-share-url{width:100%;box-sizing:border-box;max-width:100%;margin-top:8px;padding:10px;border-radius:8px;background:var(--ldr-bg,#14171c);color:inherit;border:1px solid var(--ldr-edge,#59616d)}
+
+/* Feedback for one-click sharing: honors all LDR1 themes. */
+.ds-share-toast[hidden]{display:none!important}
+.ds-share-toast{position:fixed;right:16px;bottom:18px;z-index:5100;max-width:min(390px,calc(100vw - 32px));
+ box-sizing:border-box;padding:12px 16px;border:1px solid var(--ldr-edge,#59616d);border-radius:11px;
+ background:var(--ldr-panel,#20252e);color:var(--ldr-text,#fff);box-shadow:0 12px 32px rgba(0,0,0,.24);
+ font-size:13px;line-height:1.45;overflow-wrap:anywhere;}
+.ds-share-toast[data-error="true"]{border-color:#d25b6d}
+#ds-share-open:disabled{opacity:.62;cursor:progress}
+
+/* Destructive action is kept at the bottom of Assignments, never in the exported PNG. */
+.ds-clear-footer{margin-top:18px;padding-top:14px;border-top:1px solid var(--edge);display:flex;justify-content:flex-start;align-items:center;}
+.ds-clear-button{background:transparent!important;color:var(--text)!important;border:1px solid var(--edge)!important;font-weight:600;opacity:.85;}
+.ds-clear-button:hover{opacity:1;border-color:#dc6f83!important;color:#e98999!important;}
+@media print{.ds-clear-footer{display:none!important}}
+
+/* Export first: keep text orders available without dominating the right column. */
+.ds-export-panel .ds-image-export{margin-top:0;padding-top:0;border-top:0;}
+.ds-export-panel .ds-image-export > button{min-height:43px;}
+.ds-export-panel .ds-commander-notes{margin-top:17px;}
+.ds-battle-details{border-top:1px solid var(--ldr-edge,var(--edge));margin-top:16px;padding-top:12px;}
+.ds-battle-details > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;user-select:none;padding:7px 2px;color:var(--ldr-text,var(--txt));font-weight:700;}
+.ds-battle-details > summary::-webkit-details-marker{display:none;}
+.ds-battle-details > summary:focus-visible{outline:2px solid var(--ldr-accent);outline-offset:3px;border-radius:4px;}
+.ds-battle-toggle{font-size:20px;line-height:1;color:var(--ldr-muted,var(--sub));transition:transform .15s ease;}
+.ds-battle-details[open] .ds-battle-toggle{transform:rotate(180deg);}
+.ds-battle-content{padding-top:10px;display:grid;gap:10px;}
+.ds-battle-content #export{height:310px;min-height:180px;max-width:100%;box-sizing:border-box;}
+.ds-battle-content .side-actions{margin-top:0;}
+.ds-battle-roster{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));}
+.ds-battle-player{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border:1px solid var(--ldr-edge,var(--edge));border-radius:8px;background:var(--ldr-soft,var(--card2));}
+.ds-battle-player strong{min-width:0;overflow-wrap:anywhere}.ds-battle-player small{white-space:nowrap;flex-shrink:0;color:var(--sub);}
+
+
+/* UX: compact player column with accessible bulk input and instant roster search. */
+.layout > .panel:first-child{display:flex;flex-direction:column;min-height:0;}
+.ds-bulk-import{margin-top:8px;padding:8px 10px;border:1px solid var(--ldr-edge);border-radius:9px;background:var(--ldr-panel-deep);flex:none;}
+.ds-bulk-import summary{cursor:pointer;font-size:12px;font-weight:650;color:var(--ldr-text);}
+.ds-bulk-fields{margin-top:10px;display:grid;gap:8px;}
+.ds-bulk-fields textarea{height:80px!important;min-height:80px;}
+.ds-bulk-fields button{justify-self:start;}
+.ds-bulk-import summary{display:flex;align-items:center;gap:7px;list-style:none;padding:2px 0;}
+.ds-bulk-import summary::-webkit-details-marker{display:none;}
+.ds-bulk-import summary::before{content:'▸';font-size:11px;color:var(--ldr-text-muted,var(--ldr-text));transition:transform .15s;}
+.ds-bulk-import[open] summary::before{transform:rotate(90deg);}
+.ds-add-summary-icon{font-size:15px;color:var(--ldr-accent);line-height:1;}
+.ds-bulk-help{margin:0;color:var(--ldr-muted,var(--ldr-text));font-size:11px;line-height:1.45;}
+.ds-bulk-fields textarea{width:100%;height:90px!important;min-height:90px;box-sizing:border-box;font:inherit;font-size:12px;line-height:1.5;}
+.ds-bulk-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.ds-bulk-count{font-size:11px;color:var(--ldr-muted,var(--ldr-text));}
+.ds-bulk-bottom button{margin-left:auto;}
+.ds-player-filter{margin:10px 0 8px;flex:none;}
+.ds-player-filter input{width:100%;padding:9px 10px;background:var(--ldr-panel-deep);border:1px solid var(--ldr-edge);border-radius:8px;color:var(--ldr-text);font:inherit;font-size:12px;}
+.ds-player-filter input:focus-visible{outline:2px solid var(--ldr-accent);outline-offset:1px;}
+.roster{flex:1;min-height:90px;max-height:none;overflow-y:auto;overscroll-behavior:contain;}
+.roster .player[hidden]{display:none!important;}
+/* The players panel matches the Assignments panel on wide screens; on mobile it scrolls independently. */
+@media(min-width:681px){.layout > .panel:first-child{height:var(--ds-board-height, 760px);max-height:var(--ds-board-height, 760px);overflow:hidden;}}
+@media(max-width:680px){.layout > .panel:first-child{max-height:660px;overflow:hidden;}.roster{max-height:none;}}
+/* Active team: stronger accent to avoid editing the wrong team. */
+.ds-assignment-toolbar button#a,.ds-assignment-toolbar button#b{min-width:42px;font-weight:750;border:1px solid var(--ldr-edge);transition:background .15s,border-color .15s;}
+.ds-assignment-toolbar button.active{background:var(--ldr-accent)!important;color:var(--ldr-bg)!important;border-color:var(--ldr-accent)!important;box-shadow:0 0 0 2px var(--ldr-accent-soft,transparent);}
+/* Destructive action is separated from the normal workflow. */
+#ds-clear-footer .ds-clear-button{border:1px solid #ac5867!important;background:transparent;color:var(--ldr-text);}
+#ds-clear-footer .ds-clear-button:hover{background:rgba(160,55,72,.13);}
+
+/* Unified team switch: compact group with large accessible A/B targets. */
+.ds-assignment-toolbar .ds-team-switch{display:inline-flex;align-items:stretch;gap:3px;padding:4px;border:1px solid var(--ldr-edge);border-radius:11px;background:var(--ldr-panel);max-width:100%;}
+.ds-team-switch .ds-team-label{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;color:var(--ldr-text);font-size:13px;font-weight:650;white-space:nowrap;}
+.ds-team-switch .ds-team-label-icon{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;color:var(--ldr-accent);line-height:1;}.ds-team-switch .ds-team-label-icon svg{display:block;width:17px;height:17px;stroke:currentColor;}
+.ds-assignment-toolbar .ds-team-switch button#a,.ds-assignment-toolbar .ds-team-switch button#b{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:46px;padding:9px 14px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ldr-text);font-size:17px;font-weight:800;line-height:1;box-shadow:none;transition:background .15s,border-color .15s,box-shadow .15s;}
+.ds-assignment-toolbar .ds-team-switch button#a:hover:not(.active),.ds-assignment-toolbar .ds-team-switch button#b:hover:not(.active){background:var(--ldr-soft);border-color:var(--ldr-edge);}
+.ds-assignment-toolbar .ds-team-switch button.active{background:var(--ldr-accent)!important;color:var(--ldr-bg)!important;border-color:var(--ldr-accent)!important;box-shadow:0 0 0 1px var(--ldr-accent-soft,transparent)!important;}
+.ds-assignment-toolbar .ds-team-switch button:focus-visible{outline:2px solid var(--ldr-accent);outline-offset:2px;}
+@media(max-width:440px){.ds-team-switch .ds-team-label{padding:0 7px;}.ds-assignment-toolbar .ds-team-switch button#a,.ds-assignment-toolbar .ds-team-switch button#b{min-width:54px;min-height:44px;}}
+
+/* LDR1 official DS — separate authenticated workspace, no changes to public DS. */
+body.ds-official-admin:not(.official-ready) .ds-header,
+body.ds-official-admin:not(.official-ready) main {display:none!important;}
+.official-admin-top{max-width:1390px;margin:12px auto 0;padding:0 18px;}
+.official-admin-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0;}
+.official-admin-tabs a{display:inline-flex;align-items:center;min-height:38px;border:1px solid var(--ldr-edge);background:var(--ldr-panel);color:var(--ldr-text);border-radius:9px;padding:8px 12px;text-decoration:none;font-weight:650;font-size:13px;}
+.official-admin-tabs a.active{background:var(--ldr-soft);border-color:var(--ldr-accent);}
+.official-status{padding:10px 13px;border:1px solid var(--ldr-edge);border-radius:10px;background:var(--ldr-panel);color:var(--ldr-text);font-size:13px;line-height:1.55;}
+.official-status[data-state="error"]{border-color:#b75f70;color:#f2a4b0;}
+.official-status[data-state="saved"]{border-color:#478d79;}
+.official-status[data-state="saving"]{border-color:var(--ldr-accent);}
+#official-login{max-width:480px;margin:35px auto;padding:24px;border:1px solid var(--ldr-edge);border-radius:14px;background:var(--ldr-panel);}
+#official-login[hidden],#official-admin-area[hidden]{display:none!important;}
+#official-login input{width:100%;margin:7px 0 12px;padding:11px;border:1px solid var(--ldr-edge);border-radius:8px;background:var(--ldr-panel-deep);color:var(--ldr-text);}
+.official-roster-panel{margin-bottom:20px;padding:17px;border:1px solid var(--ldr-edge);border-radius:13px;background:var(--ldr-panel);}
+.official-roster-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;}
+.official-roster-heading h2{margin:0;font-size:19px;}
+.official-roster-heading button{width:auto;white-space:nowrap;}
+.official-roster-panel p{font-size:13px;color:var(--ldr-muted);margin:7px 0 12px;}
+.official-member-filter{width:100%;max-width:340px;padding:10px;border:1px solid var(--ldr-edge);border-radius:8px;background:var(--ldr-panel-deep);color:var(--ldr-text);margin:8px 0;}
+.official-roster-scroll{max-height:430px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--ldr-edge);border-radius:10px;}
+.official-member-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;}
+.official-member-table th,.official-member-table td{padding:8px 9px;border-bottom:1px solid var(--ldr-edge);text-align:center;min-width:76px;}
+.official-member-table thead th{position:sticky;top:0;background:var(--ldr-panel);z-index:2;white-space:nowrap;}
+.official-member-table th:first-child{min-width:170px;text-align:left;}
+.official-member-table tbody th{font-weight:650;}
+.official-member-table tbody tr:hover{background:var(--ldr-soft);}
+.official-member-table input[type=radio]{width:19px;height:19px;cursor:pointer;accent-color:var(--ldr-accent);}
+.official-counts{font-size:12px;font-weight:650;margin-top:8px;}
+.official-locked{pointer-events:none;opacity:.5;}
+.ds-official-admin .ds-bulk-import,.ds-official-admin .roster-reset,.ds-official-admin .remove-player{display:none!important;}
+.ds-official-admin .roster-heading{margin-bottom:10px;}
+.ds-official-admin .roster .player{cursor:pointer;}
+.official-no-edit{font-size:12px;color:var(--ldr-muted);margin:8px 0;}
+@media(max-width:700px){.official-admin-top{padding:0 12px;}.official-member-table{min-width:720px;}}
+
+/* Official DS: compact member composition at the left of Players on large screens. */
+body.ds-official-admin main{max-width:1800px;padding-inline:16px;}
+body.ds-official-admin .layout{
+  grid-template-columns:minmax(210px,250px) minmax(180px,225px) minmax(520px,1fr) minmax(220px,285px);
+  grid-template-areas:"ds-composition ds-players ds-actions ds-orders" "ds-composition ds-players ds-assignments ds-orders";
+  gap:12px;align-items:start;
+}
+body.ds-official-admin #official-admin-area{grid-area:ds-composition;margin:0;padding:12px;min-width:0;min-height:0;
+  height:var(--ds-board-height,760px);max-height:var(--ds-board-height,760px);overflow:hidden;}
+body.ds-official-admin .official-compose-details{min-width:0;display:flex;flex-direction:column;max-height:100%;height:100%;}
+body.ds-official-admin .official-compose-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;
+  list-style:none;font-size:14px;font-weight:750;color:var(--ldr-text);}
+body.ds-official-admin .official-compose-summary::-webkit-details-marker{display:none;}
+body.ds-official-admin .official-compose-summary-title{min-width:0;line-height:1.35;}
+body.ds-official-admin .official-compose-chevron{color:var(--ldr-muted);font-size:20px;line-height:1;flex:none;}
+body.ds-official-admin .official-compose-details[open] .official-compose-chevron{transform:rotate(180deg);}
+body.ds-official-admin .official-compose-content{min-height:0;display:flex;flex-direction:column;flex:1;gap:9px;padding-top:10px;}
+body.ds-official-admin .official-compose-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;flex:none;}
+body.ds-official-admin .official-count-card{background:var(--ldr-panel-deep);border:1px solid var(--ldr-edge);border-radius:8px;padding:7px 8px;min-width:0;}
+body.ds-official-admin .official-count-card strong{display:block;font-size:12px;color:var(--ldr-text);}
+body.ds-official-admin .official-count-card small{display:block;font-size:10px;color:var(--ldr-muted);line-height:1.45;margin-top:3px;}
+body.ds-official-admin .official-member-filter{margin:0;max-width:none;padding:9px 10px;font-size:12px;flex:none;}
+body.ds-official-admin .official-roster-scroll{flex:1;min-height:105px;max-height:none;overflow-y:auto;overflow-x:hidden;}
+body.ds-official-admin .official-member-entry{padding:9px;border-bottom:1px solid var(--ldr-edge);display:flex;flex-direction:column;gap:5px;min-width:0;}
+body.ds-official-admin .official-member-entry:last-child{border-bottom:0;}
+body.ds-official-admin .official-member-entry:hover{background:var(--ldr-soft);}
+body.ds-official-admin .official-member-name{font-size:12px;font-weight:650;overflow-wrap:anywhere;}
+body.ds-official-admin .official-member-status{display:block;width:100%;min-width:0;max-width:none;padding:7px 8px;font-size:12px;
+  background:var(--ldr-panel-deep);border:1px solid var(--ldr-edge);color:var(--ldr-text);border-radius:7px;}
+body.ds-official-admin .official-member-status:focus-visible,body.ds-official-admin .official-compose-summary:focus-visible{outline:2px solid var(--ldr-accent);outline-offset:2px;}
+body.ds-official-admin .official-reload{font-size:11px;width:100%;padding:8px;flex:none;}
+body.ds-official-admin .official-compose-help{font-size:11px;line-height:1.45;margin:0;color:var(--ldr-muted);flex:none;}
+body.ds-official-admin #official-board > section.panel:not(.ds-export-panel){grid-area:ds-players;display:flex;flex-direction:column;min-height:0;height:var(--ds-board-height,760px);max-height:var(--ds-board-height,760px);overflow:hidden;}
+body.ds-official-admin #assignmentsPanel{grid-area:ds-assignments;}
+body.ds-official-admin .layout > .side{grid-area:ds-orders;}
+body.ds-official-admin .ds-assignment-toolbar{grid-area:ds-actions;}
+@media (max-width:1249px){
+ body.ds-official-admin .layout{
+   grid-template-columns:minmax(200px,255px) minmax(185px,225px) minmax(0,1fr);
+   grid-template-areas:"ds-composition ds-players ds-actions" "ds-composition ds-players ds-assignments" ". . ds-orders";
+ }
+ body.ds-official-admin .layout > .side{grid-column:auto;}
+}
+@media (max-width:1060px){
+ body.ds-official-admin .layout{
+   grid-template-columns:minmax(195px,240px) minmax(0,1fr);
+   grid-template-areas:"ds-composition ds-actions" "ds-composition ds-assignments" "ds-players ds-assignments" "ds-orders ds-orders";
+ }
+ body.ds-official-admin #official-admin-area{height:auto;max-height:480px;}
+ body.ds-official-admin .official-compose-details{height:auto;max-height:460px;}
+ body.ds-official-admin #official-board > section.panel:not(.ds-export-panel){height:var(--ds-board-height,760px);max-height:var(--ds-board-height,760px);}
+}
+@media (max-width:680px){
+ body.ds-official-admin main{padding:10px;}
+ body.ds-official-admin .layout{
+   grid-template-columns:minmax(0,1fr);
+   grid-template-areas:"ds-composition" "ds-actions" "ds-players" "ds-assignments" "ds-orders";
+ }
+ body.ds-official-admin #official-admin-area{height:auto;max-height:none;overflow:visible;}
+ body.ds-official-admin .official-compose-details{height:auto;max-height:none;}
+ body.ds-official-admin .official-compose-details:not([open]) .official-compose-content{display:none;}
+ body.ds-official-admin .official-compose-details[open] .official-compose-content{max-height:510px;}
+ body.ds-official-admin .official-roster-scroll{min-height:120px;max-height:315px;}
+ body.ds-official-admin .official-compose-help{display:none;}
+ body.ds-official-admin #official-board > section.panel:not(.ds-export-panel){height:auto;max-height:660px;}
+ body.ds-official-admin .layout > .side{grid-column:auto;}
+}
+
+/* Composition can be collapsed into a narrow rail, freeing space for the battle plan. */
+@media (min-width:1250px){
+ body.ds-official-admin.official-composition-collapsed .layout{
+  grid-template-columns:54px minmax(180px,225px) minmax(520px,1fr) minmax(220px,285px);
+ }
+}
+@media (min-width:1061px) and (max-width:1249px){
+ body.ds-official-admin.official-composition-collapsed .layout{
+  grid-template-columns:54px minmax(185px,225px) minmax(0,1fr);
+ }
+}
+@media (min-width:1061px){
+ body.ds-official-admin.official-composition-collapsed #official-admin-area{
+  height:58px!important;max-height:58px!important;min-height:0;padding:7px;overflow:visible;
+ }
+ body.ds-official-admin.official-composition-collapsed .official-compose-details{
+  height:auto;max-height:none;min-height:0;
+ }
+ body.ds-official-admin.official-composition-collapsed .official-compose-summary{
+  display:flex;align-items:center;justify-content:center;min-height:42px;width:100%;
+  border-radius:8px;font-size:0;
+ }
+ body.ds-official-admin.official-composition-collapsed .official-compose-summary-title{
+  display:flex;align-items:center;justify-content:center;gap:0;font-size:0;white-space:nowrap;
+ }
+ body.ds-official-admin.official-composition-collapsed .official-compose-summary-title > [data-official-text]{display:none;}
+ body.ds-official-admin.official-composition-collapsed .official-compose-icon{font-size:21px;line-height:1;}
+ body.ds-official-admin.official-composition-collapsed .official-compose-chevron{display:none;}
+}
+/* On mid-size screens the closed heading spans the layout; Players never becomes a 54px rail. */
+@media (min-width:681px) and (max-width:1060px){
+ body.ds-official-admin.official-composition-collapsed .layout{
+  grid-template-columns:minmax(185px,230px) minmax(0,1fr);
+  grid-template-areas:"ds-composition ds-composition" "ds-players ds-actions" "ds-players ds-assignments" "ds-orders ds-orders";
+ }
+ body.ds-official-admin.official-composition-collapsed #official-admin-area{
+  max-height:none;height:auto;padding:10px 12px;
+ }
+ body.ds-official-admin.official-composition-collapsed .official-compose-details{height:auto;max-height:none;}
+}
+@media (max-width:680px){
+ body.ds-official-admin.official-composition-collapsed #official-admin-area{height:auto;max-height:none;}
+}
+body.ds-official-admin.official-composition-collapsed .official-compose-content{display:none!important;}
+body.ds-official-admin .official-compose-summary:hover{color:var(--ldr-accent);}
+
+/* Official LDR1 DS: composition is an overlay drawer, not a fourth grid column.
+   Assignments always keep the same width as the public DS planner. */
+body.ds-official-admin main{max-width:1540px;padding-inline:20px;}
+body.ds-official-admin .layout,
+body.ds-official-admin.official-composition-collapsed .layout{
+ display:grid!important;
+ grid-template-columns:260px minmax(0,1fr) 285px!important;
+ grid-template-areas:"ds-actions ds-actions ds-actions" "ds-players ds-assignments ds-orders"!important;
+ gap:12px!important;
+ align-items:start!important;
+}
+body.ds-official-admin #official-admin-area,
+body.ds-official-admin.official-composition-collapsed #official-admin-area{
+ display:none!important;
+}
+body.ds-official-admin.official-drawer-open #official-admin-area{
+ display:block!important;
+ position:fixed!important;
+ top:68px!important;
+ left:16px!important;
+ width:min(340px,calc(100vw - 32px))!important;
+ height:calc(100dvh - 84px)!important;
+ max-height:calc(100dvh - 84px)!important;
+ overflow:hidden!important;
+ z-index:2002!important;
+ padding:14px!important;
+ background:var(--ldr-panel)!important;
+ box-shadow:0 12px 50px #0009;
+}
+body.ds-official-admin.official-drawer-open .official-compose-details,
+body.ds-official-admin.official-drawer-open .official-compose-content{
+ height:100%!important;max-height:none!important;min-height:0;
+}
+body.ds-official-admin.official-drawer-open .official-compose-details{display:flex;flex-direction:column;}
+body.ds-official-admin.official-drawer-open .official-compose-content{display:flex!important;flex:1;min-height:0;}
+body.ds-official-admin.official-drawer-open .official-roster-scroll{flex:1;min-height:80px;max-height:none!important;overflow-y:auto;}
+body.ds-official-admin .official-compose-summary{padding:5px 0 10px;}
+body.ds-official-admin .official-compose-summary .official-compose-chevron{transform:rotate(180deg);}
+body.ds-official-admin .official-compose-trigger{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ flex:0 1 auto;padding:10px 12px;min-height:46px;
+ font-size:12px;border-color:var(--ldr-edge);background:var(--ldr-panel);
+}
+body.ds-official-admin .official-compose-trigger:hover{border-color:var(--ldr-accent);}
+body.ds-official-admin .official-compose-trigger:focus-visible{outline:2px solid var(--ldr-accent);outline-offset:2px;}
+body.ds-official-admin .official-compose-backdrop:not([hidden]){
+ display:block;position:fixed;inset:0;z-index:2001;background:rgba(0,0,0,.52);
+}
+@media (max-width:1390px){
+ body.ds-official-admin .layout,
+ body.ds-official-admin.official-composition-collapsed .layout{
+  grid-template-columns:250px minmax(0,1fr)!important;
+  grid-template-areas:"ds-actions ds-actions" "ds-players ds-assignments" "ds-orders ds-orders"!important;
+ }
+}
+@media (max-width:680px){
+ body.ds-official-admin main{padding-inline:10px;}
+ body.ds-official-admin .layout,
+ body.ds-official-admin.official-composition-collapsed .layout{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:"ds-actions" "ds-players" "ds-assignments" "ds-orders"!important;
+ }
+ body.ds-official-admin .official-compose-trigger{min-height:44px;padding:8px 10px;max-width:100%;}
+ body.ds-official-admin .official-compose-trigger [data-official-text]{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+ body.ds-official-admin.official-drawer-open #official-admin-area{
+  top:12px!important;left:10px!important;width:calc(100vw - 20px)!important;
+  height:calc(100dvh - 24px)!important;max-height:calc(100dvh - 24px)!important;
+ }
+}
+
+/* Official DS: mutually exclusive Composition / Players + Assignments views.
+   Composition takes the same two-column region as the planner, rather than
+   covering it in a fixed drawer or making its cards narrower. */
+body.ds-official-admin.official-composition-view .layout{
+  grid-template-areas:"ds-composition ds-composition ds-orders" !important;
+  grid-template-columns:260px minmax(0,1fr) 285px !important;
+  align-items:start !important;
+}
+body.ds-official-admin.official-composition-view #official-admin-area{
+  display:block !important;
+  grid-area:ds-composition !important;
+  position:relative !important;
+  inset:auto !important;
+  top:auto !important;left:auto !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:var(--ds-board-height,760px) !important;
+  max-height:var(--ds-board-height,760px) !important;
+  overflow:hidden !important;
+  z-index:auto !important;
+  padding:15px !important;
+  margin:0 !important;
+  box-shadow:none !important;
+}
+body.ds-official-admin.official-composition-view .official-compose-details{
+  height:100% !important;max-height:none !important;
+  display:flex !important;flex-direction:column !important;
+}
+body.ds-official-admin.official-composition-view .official-compose-content{
+  display:flex !important;flex:1 !important;min-height:0 !important;
+  flex-direction:column !important;
+}
+body.ds-official-admin.official-composition-view .official-roster-scroll{
+  flex:1 !important;min-height:100px !important;
+  max-height:none !important;overflow-y:auto !important;
+}
+/* Grid children must genuinely disappear, not merely become transparent. */
+body.ds-official-admin.official-composition-view #official-board > section.panel:not(.ds-export-panel),
+body.ds-official-admin.official-composition-view #assignmentsPanel,
+body.ds-official-admin.official-composition-view .ds-assignment-toolbar{
+  display:none !important;
+}
+/* The member status selector benefits from a wider composition view. */
+body.ds-official-admin.official-composition-view .official-roster-scroll{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;
+  gap:0 12px;
+}
+body.ds-official-admin.official-composition-view .official-compose-overview{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+body.ds-official-admin.official-composition-view .official-member-filter{max-width:420px;}
+body.ds-official-admin.official-composition-view .official-compose-summary{
+  cursor:pointer; padding:2px 0 12px;
+}
+body.ds-official-admin.official-composition-view .official-compose-summary::after{
+  content:'✕';font-size:15px;color:var(--ldr-muted);margin-left:auto;
+}
+body.ds-official-admin.official-composition-view .official-compose-chevron{display:none;}
+body.ds-official-admin #official-compose-backdrop{display:none !important;}
+@media (max-width:1390px){
+ body.ds-official-admin.official-composition-view .layout{
+  grid-template-columns:250px minmax(0,1fr) !important;
+  grid-template-areas:"ds-composition ds-composition" "ds-orders ds-orders" !important;
+ }
+}
+@media (max-width:680px){
+ body.ds-official-admin.official-composition-view .layout{
+  grid-template-columns:minmax(0,1fr) !important;
+  grid-template-areas:"ds-composition" "ds-orders" !important;
+ }
+ body.ds-official-admin.official-composition-view #official-admin-area{
+  height:min(72dvh,780px) !important;max-height:min(72dvh,780px) !important;
+ }
+ body.ds-official-admin.official-composition-view .official-roster-scroll{
+  display:block !important;
+ }
+}
+</style><link rel="stylesheet" href="/styles/ldr1-navigation.css?v=2.1.17&r=3"><script src="/scripts/core/ldr1-language.js?v=2.1.17&r=3"></script><script src="/scripts/desert-storm/ldr1-ds-i18n.js?v=2.1.17&r=3"></script><script>
+// The public page remains device-local; the official version is exclusively Supabase-backed.
+// Override that explanatory subtitle only in the admin variant.
+for(const locale of Object.values(DS_LOCALES)) locale.exportPanel=locale.exportPanel.replace(/PNG[- ]?|[- ]?PNG/g,'').trim();
+Object.assign(DS_LOCALES.fr,{subtitle:'Plan officiel LDR1 · Équipes A et B · Sauvegarde Supabase'});
+Object.assign(DS_LOCALES.en,{subtitle:'Official LDR1 plan · Teams A & B · Saved to Supabase'});
+for(const lang of Object.keys(DS_LOCALES))if(!['fr','en'].includes(lang))DS_LOCALES[lang].subtitle='LDR1 · Teams A & B · Supabase shared plan';
+</script><link rel="stylesheet" href="/styles/ldr1-themes.css?v=2.1.17&r=3"><style>
+.official-view-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 14px;padding:0 10px}
+.official-view-tabs button{padding:10px 16px;min-height:44px;border:1px solid var(--ldr-border,#46505c);border-radius:8px;background:var(--ldr-panel,#20242c);color:var(--ldr-text,#e5eaf0);cursor:pointer;font-weight:600}
+.official-view-tabs button[aria-pressed="true"]{background:var(--ldr-accent,#afc7df);color:#15202b;border-color:transparent}
+body.ds-official-admin.official-composition-view .official-compose-summary{display:none!important}
+body.ds-official-admin.official-composition-view #official-admin-area[hidden]{display:none!important}
+body.ds-official-admin.official-composition-view #official-admin-area{height:min(75dvh,850px)!important;max-height:none!important}
+@media(max-width:680px){.official-view-tabs button{flex:1;padding:8px;font-size:12px}}
+
+body.ds-official-admin.official-composition-view .layout{grid-template-areas:"ds-composition"!important;grid-template-columns:minmax(0,1fr)!important;}
+body.ds-official-admin.official-composition-view .ds-export-panel,body.ds-official-admin.official-composition-view .assignments-column{display:none!important;}
+body.ds-official-admin.official-composition-view #official-admin-area{height:auto!important;max-height:none!important;overflow:visible!important;}
+body.ds-official-admin.official-composition-view .official-compose-details,body.ds-official-admin.official-composition-view .official-compose-content{height:auto!important;max-height:none!important;}
+body.ds-official-admin.official-composition-view .official-roster-scroll{display:block!important;flex:none!important;max-height:60dvh!important;overflow:auto!important;touch-action:pan-x pan-y;}
+.official-member-table{min-width:720px;}
+</style><style>.official-count-card{position:relative;padding-inline-end:160px!important;min-height:48px}.official-team-clear{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);border:1px solid #a65b5b;color:#e17b7b;background:transparent;font-size:12px;padding:6px 9px;border-radius:6px}.official-team-clear:disabled{opacity:.45}@media(max-width:600px){.official-count-card{padding-inline-end:8px!important}.official-team-clear{position:static;transform:none;margin-top:6px;max-width:100%;white-space:normal}}</style><link rel="stylesheet" href="/styles/ldr1-admin-navigation.css?v=2.1.17&r=5"><link rel="stylesheet" href="/styles/ldr1-shell.css?v=2.1.17"><link rel="stylesheet" href="/styles/ldr1-design-system.css?v=2.1.17"><script src="/scripts/core/ldr1-portal-entry.js?v=2.1.17"></script></head><body class="ds-official-admin"><nav class="site-nav ldr-global-nav" aria-label="Navigation LDR1"><div class="nav-inner"><a href="index.html" class="nav-logo">♆ LDR1</a><div id="nav-links" class="nav-links"><a href="index.html" data-ldr-label="shiny"><span class="ldr-icon ldr-icon-shiny ldr-emoji-icon" aria-hidden="true">✨</span><span class="ldr-nav-text">Tâches brillantes</span></a><a href="simulator.html" data-ldr-label="help"><span class="ldr-icon ldr-icon-help" aria-hidden="true"></span><span class="ldr-nav-text">Simulateur</span></a><a href="chest-calculator.html" data-ldr-label="chests"><span class="ldr-icon ldr-icon-chest ldr-emoji-icon" aria-hidden="true">📦</span><span class="ldr-nav-text">Coffres</span></a><a href="events.html" data-ldr-label="events"><span class="ldr-icon ldr-icon-future ldr-emoji-icon" aria-hidden="true">🔔</span><span class="ldr-nav-text">Prochainement</span></a><a class="active" aria-current="page" href="ds.html" data-ldr-label="ds"><span class="ldr-icon ldr-icon-ds ldr-emoji-icon" aria-hidden="true">⚔️</span><span class="ldr-nav-text">DS</span></a><a href="about.html" data-ldr-label="about"><span class="ldr-icon ldr-icon-about" aria-hidden="true"><svg class="ldr-icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="var(--ldr-icon-shadow, #343d49)" stroke="var(--ldr-icon-secondary, #b8c5d3)" stroke-width="3"/><circle cx="24" cy="13.5" r="3" fill="var(--ldr-icon-shine, #e7edf5)"/><path d="M23 22h3v14m-5 0h9" fill="none" stroke="var(--ldr-icon-shine, #e7edf5)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></svg></span><span class="ldr-nav-text">À propos</span></a></div><div class="nav-language"><select id="language" aria-label="Language"><option value="auto">🌐 Auto</option><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="pt">Português</option><option value="pl">Polski</option><option value="ro">Română</option><option value="cs">Čeština</option><option value="ar">العربية</option><option value="sr">🇷🇸 Srpski</option><option value="ko">🇰🇷 한국어</option></select></div><button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button></div></nav>
+<div class="official-admin-top">
+ <nav class="official-admin-tabs" aria-label="Administration LDR1">
+  <a href="/admin/">🗓️ <span data-official-text="tabEvents">Planning / Événements</span></a>
+  <a href="/admin/members/">👥 <span data-official-text="tabMembers">Membres</span></a>
+  <a href="/admin/train/">🚂 <span data-official-text="tabTrain">Gestion du train</span></a>
+  <a href="/admin/desert-storm/" class="active" aria-current="page">⚔️ <span data-official-text="tabDs">DS LDR1</span></a>
+  <a href="/admin/administrators/">🔐 <span data-official-text="tabAdmins">Administrateurs</span></a>
+ </nav>
+ <div class="official-status" id="official-save-status" role="status" aria-live="polite">Authentification de l'administration…</div>
+ <section id="official-login" hidden><h2>🔐 <span data-official-text="login">Connexion administrateur</span></h2><label><span data-official-text="username">Pseudo LDR1 ou e-mail</span><input id="official-username" autocomplete="username"></label><label><span data-official-text="password">Mot de passe</span><input id="official-password" type="password" autocomplete="current-password"></label><button type="button" id="official-signin" data-official-text="signin">Se connecter</button></section>
+</div>
+<header class="ds-header"><div class="emblem" aria-hidden="true">♛ ⚜ ♛</div><h1><span class="ldr-decorative-icon" aria-hidden="true">😈</span> LDR1 · Desert Storm</h1><p data-ds-text="subtitle">Plan officiel LDR1 · Équipes A et B · Sauvegarde Supabase</p></header><main>
+
+
+<div class="official-view-tabs" role="group" aria-label="DS views"><button type="button" id="official-compose-trigger" aria-controls="official-compose-details" aria-pressed="false">⚔️ <span data-official-text="title">Composition officielle des équipes LDR1</span></button><button type="button" id="official-assign-trigger" aria-controls="assignmentsPanel" aria-pressed="true">🗺️ <span data-ds-text="assignments">Affectations</span></button></div><div class="layout" id="official-board"><section class="official-roster-panel" id="official-admin-area" hidden>
+ <details class="official-compose-details" id="official-compose-details">
+  <summary class="official-compose-summary" title="Open or close team composition"><span class="official-compose-summary-title"><span class="official-compose-icon" aria-hidden="true">⚔️</span> <span data-official-text="title">Composition officielle des équipes LDR1</span></span><span class="official-compose-chevron" aria-hidden="true">⌄</span></summary>
+  <div class="official-compose-content">
+   <div class="official-compose-overview" id="official-role-totals" aria-live="polite"></div>
+   <input class="official-member-filter" id="official-member-filter" type="search" placeholder="🔎 Filtrer les membres…" aria-label="Filtrer les membres LDR1" data-official-placeholder="filter">
+   <div class="official-roster-scroll" id="official-member-rows" role="region" aria-label="LDR1 team composition" tabindex="0"></div>
+   <button type="button" class="official-reload" id="official-reload">↻ <span data-official-text="reload">Recharger le plan partagé</span></button>
+   <p class="official-compose-help" data-official-text="help">Les membres actifs proviennent de l'onglet Membres. Chaque joueur possède un seul statut. Les remplaçants sont automatiquement ajoutés à la réserve de leur équipe. Les affectations et les consignes sont communes à tous les administrateurs.</p>
+  </div>
+ </details>
+</section><section class="panel"><div class="roster-heading"><div class="roster-title"><h2 data-ds-text="players"><span class="ldr-decorative-icon" aria-hidden="true">👥</span> Players</h2><span class="roster-count pill" id="roster-count" aria-label="Player count">0</span></div><button class="danger roster-reset" onclick="resetPlayers()" data-ds-title="reset" title="Clear this team roster and assignments" data-ds-text="reset">↺ Reset</button></div><p class="hint" data-ds-text="hint">Select or drag a player to assign them. Phase 1 positions carry over unless reassigned in Phase 2.</p><details class="ds-bulk-import"><summary><span class="ds-add-summary-icon" aria-hidden="true">♙</span><span data-ds-text="bulk">Add players</span></summary><div class="ds-bulk-fields"><p class="ds-bulk-help" data-ds-text="bulkHelp">Enter one or more players, one name per line.</p><textarea id="bulk" rows="4" oninput="dsUpdateBulkCount()" data-ds-placeholder="bulkPlaceholder" placeholder="Mimi the Empress&#10;Kromagnon35&#10;Godzilla"></textarea><div class="ds-bulk-bottom"><span id="ds-bulk-count" class="ds-bulk-count" aria-live="polite">0 players entered</span><button type="button" onclick="importNames()" data-ds-text="import">Add players</button></div></div></details><div class="ds-player-filter"><input id="ds-player-search" type="search" autocomplete="off" placeholder="Search players…" aria-label="Search players" oninput="dsFilterPlayers()"></div><div class="roster" id="roster"></div><details id="ds-nomenclature" class="ds-nomenclature" open><summary data-ds-text="nomenclature">Tactical nomenclature</summary><div id="ds-code-legend" class="ds-code-legend"></div><div id="ds-status-legend" class="ds-status-legend"></div></details></section>
+<div class="assignments-column"><div class="toolbar ds-assignment-toolbar"><div class="ds-team-switch" role="group" aria-label="Team"><span class="ds-team-label"><span class="ds-team-label-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span data-ds-text="team">Team</span></span><button type="button" id="a" class="active" onclick="switchTeam('A')" aria-label="Team A">A</button><button type="button" id="b" onclick="switchTeam('B')" aria-label="Team B">B</button></div><button type="button" id="official-preassign" data-html2canvas-ignore="true">Auto Pre-Assign</button></div><section class="panel" id="assignmentsPanel"><h2><span class="ldr-decorative-icon" aria-hidden="true">🗺️</span> <span data-ds-text="assignments">Assignments</span> <span class="pill" id="planLabel">Team A</span></h2><div class="dual-board"><div class="phase-card"><div class="phase-heading"><h3 class="ds-phase-title"><svg class="ds-phase-emblem" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v9c0 7-4.3 11-11 13C9.3 27 5 23 5 16V7Z" fill="var(--ldr-icon-primary, #91a5b9)" fill-opacity=".22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m10 17 4 4 8-10" fill="none" stroke="var(--ldr-icon-shine, #e7edf5)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 8 16 6l5 2" fill="none" stroke="currentColor" opacity=".55" stroke-width="1.4" stroke-linecap="round"/></svg><span data-ds-text="phase1">Phase 1 · Start</span></h3><span class="pill" id="phase1stat"></span></div><div class="board" id="board1"></div></div><div class="phase-card"><div class="phase-heading"><h3 class="ds-phase-title"><svg class="ds-phase-emblem" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26V9l11-6 11 6v17Z" fill="var(--ldr-icon-primary, #91a5b9)" fill-opacity=".18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m7 23 8-8 5 4 6-7" fill="none" stroke="var(--ldr-icon-shine, #e7edf5)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-ds-text="phase2">Phase 2 · Reinforcements</span></h3><span class="pill" id="phase2stat"></span></div><div class="board" id="board2"></div><div class="carryover" id="carryover"><h4 data-ds-text="holding">↪️ Holding Phase 1 positions</h4><div id="carryoverItems"></div></div></div></div><div id="mobile" class="zone reserve-zone"></div><div id="reserve" class="zone reserve-zone"></div><div id="ds-clear-footer" class="ds-clear-footer" data-html2canvas-ignore="true"><button type="button" class="ds-clear-button" onclick="resetBoard()" data-ds-text="clear">🗑️ Clear assignments</button></div></section>
+</div>
+<section class="panel side ds-export-panel">
+  <h2 data-ds-text="exportPanel">🛠️ Tools</h2>
+  <div class="ds-image-export">
+    <h3 data-ds-text="imageGeneration" style="margin:0 0 4px">🖼️ Image Generation</h3>
+    <div class="ds-image-language"><label class="ds-export-lang-label" for="ds-export-language" data-ds-export-label>PNG language</label><select id="ds-export-language" aria-label="Image export language"><option value="fr">Français</option><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="pt">Português</option><option value="pl">Polski</option><option value="ro">Română</option><option value="cs">Čeština</option><option value="ar">العربية</option><option value="sr">🇷🇸 Srpski</option><option value="ko">🇰🇷 한국어</option></select></div>
+    <button onclick="saveAssignmentsImage()" data-ds-text="image">🖼️ Save assignments image</button>
+  </div>
+  <div class="section ds-commander-notes"><h3 data-ds-text="notes">Commander notes</h3><textarea id="orders" style="height:100px" data-ds-placeholder="notesPlaceholder" placeholder="Priorities, fallback, substitutions…" oninput="updateOrders()"></textarea></div>
+  <details class="ds-battle-details" open><summary><span class="ds-battle-summary-title" data-ds-text="orders">Battle orders</span><span class="ds-battle-toggle" aria-hidden="true">⌄</span></summary><div class="ds-battle-content"><textarea id="export" readonly></textarea><div class="side-actions"><button onclick="copyPlan()" data-ds-text="copy">📋 Copy plan</button></div></div></details>
+</section></div></main>
+<div id="official-compose-backdrop" class="official-compose-backdrop" hidden></div>
+<div id="ds-share-toast" class="ds-share-toast" role="status" aria-live="polite" hidden></div>
+<div id="ds-share-dialog" class="ds-share-dialog" hidden role="dialog" aria-modal="true" aria-label="Share Desert Storm configuration"><div class="ds-share-card"><button class="ds-share-x" type="button" data-close aria-label="Close">×</button><div id="ds-share-dialog-body"></div></div></div>
+<script src="/scripts/vendor/supabase-js-2.120.0.js"></script><script src="supabase-config.js?v=2.1.17&r=final"></script><script src="/scripts/core/ldr1-db.js?v=2.1.17&r=activity-1"></script><script src="/scripts/admin/ldr1-r4-auth.js?v=2.1.17&r=lot-a-recette-1"></script><script src="/scripts/vendor/html2canvas-1.4.1.js"></script><script src="/scripts/desert-storm/ldr1-ds-ios-export.js?v=2.1.17&r=3"></script>
+<script>
+const zones1=['h1','h2','h3','h4','r1','r2','sci','info'].map(id=>[id,dsZoneLabel(id),'']);
+const zones2=['silo','ars','merc'].map(id=>[id,dsZoneLabel(id),'']);
+let team='A',selected=null,db;
+// Official admin DS: loaded exclusively from Supabase; never use the public localStorage plan.
+if(!db)db={A:{players:[],plans:{1:{},2:{}},orders:'',reserve:[],mobile:[]},B:{players:[],plans:{1:{},2:{}},orders:'',reserve:[],mobile:[]}};
+for(const t of ['A','B']){if(!db[t])db[t]={players:[],plans:{1:{},2:{}},orders:'',reserve:[],mobile:[]};db[t].plans=db[t].plans||{};db[t].plans[1]=db[t].plans[1]||{};db[t].plans[2]=db[t].plans[2]||{};db[t].players=db[t].players||[];db[t].reserve=db[t].reserve||[];db[t].mobile=db[t].mobile||[];
+// Migration douce des anciennes affectations « Défense / Réserve » et « Flex ».
+for(const ph of [1,2]){for(const legacy of ['def','flex']){for(const n of db[t].plans[ph][legacy]||[]){if(db[t].players.includes(n)&&!db[t].reserve.includes(n))db[t].reserve.push(n)}delete db[t].plans[ph][legacy]}}
+// Fusionner les escouades mobiles des anciennes versions en un groupe commun.
+for(const ph of [1,2]){for(const n of db[t].plans[ph].roam||[]){if(db[t].players.includes(n)&&!db[t].reserve.includes(n)&&!db[t].mobile.includes(n))db[t].mobile.push(n)}delete db[t].plans[ph].roam}
+db[t].mobile=db[t].mobile.filter(n=>!db[t].reserve.includes(n));
+// Éviter les comptes présents simultanément en réserve et sur le terrain.
+for(const ph of [1,2])for(const k of Object.keys(db[t].plans[ph]))db[t].plans[ph][k]=(db[t].plans[ph][k]||[]).filter(n=>!db[t].reserve.includes(n)&&!db[t].mobile.includes(n));
+}
+function data(){return db[team]}
+function plan(phase){return data().plans[phase]}
+
+const DS_EMOJI_ICONS = {
+ hospital:'🏥', refinery:'🛢️', science:'🔬', info:'📡',
+ silo:'☢️', arsenal:'🎯', merc:'🏭', mobile:'⚔️', reserve:'🛡️'
+};
+const DS_BUILDING_ICONS={hospital:'hospital',refinery:'refinery',science:'science-hub',info:'info-center',silo:'nuclear-silo',arsenal:'arsenal',merc:'mercenary-factory',oil:'oil-well'};
+function dsIcon(name){
+ const building=DS_BUILDING_ICONS[name];
+ if(building)return '<img class="ds-building-icon" src="assets/icons/ds/'+building+'.png" width="48" height="48" alt="" aria-hidden="true">';
+ const emoji=DS_EMOJI_ICONS[name]||'📍';
+ return '<span class="ds-zone-emoji" aria-hidden="true">'+emoji+'</span>';
+}
+function dsCleanLabel(label){return String(label).replace(/^[^\p{L}\p{N}]+/u,'');}
+function dsZoneIconName(id){return /^h[1-4]$/.test(id)?'hospital':/^r[12]$/.test(id)?'refinery':({'sci':'science','info':'info','silo':'silo','ars':'arsenal','arsenal':'arsenal','merc':'merc'}[id]||'info');}
+
+function zones(phase){return (phase===1?zones1:zones2).map(([id])=>[id,dsZoneLabel(id),''])}
+function save(){window.dsOfficialSave?.()}
+function switchTeam(t){team=t;selected=null;render()}
+const DS_PLAYER_SEARCH_TEXT={fr:'Rechercher un joueur…',en:'Search players…',ko:"플레이어 검색…","sr":"Pretražujući igrači...",de:'Spieler suchen…',es:'Buscar jugador…',pt:'Buscar jogador…',pl:'Szukaj gracza…',ro:'Caută jucător…',cs:'Hledat hráče…',ar:'البحث عن لاعب…'};
+function dsFilterPlayers(){
+ const input=document.getElementById('ds-player-search'),list=document.getElementById('roster');
+ if(!input||!list)return;
+ const query=input.value.trim().toLocaleLowerCase();
+ for(const row of list.children){const label=row.querySelector('strong')?.textContent||'';row.hidden=!!query&&!label.toLocaleLowerCase().includes(query)}
+}
+function dsSetSearchLanguage(){const el=document.getElementById('ds-player-search');if(!el)return;const lang=dsResolveLanguage();el.placeholder=DS_PLAYER_SEARCH_TEXT[lang]||DS_PLAYER_SEARCH_TEXT.en;el.setAttribute('aria-label',el.placeholder)}
+function dsBulkNames(){return document.getElementById('bulk').value.split(/[\r\n;,]+/).map(x=>x.trim()).filter(Boolean)}
+function dsUpdateBulkCount(){const count=dsBulkNames().length;const el=document.getElementById('ds-bulk-count');if(el)el.textContent=tr('bulkCount',{count})}
+function importNames(){window.dsOfficialNoRosterEdit?.()}
+function explicitAssignment(name,phase){return Object.values(plan(phase)).some(a=>Array.isArray(a)&&a.includes(name))}
+function inheritedPositions(){
+ const assignedInPhase2=new Set(Object.values(plan(2)).flat());
+ return zones(1).map(([id,label])=>({id,label,players:(plan(1)[id]||[]).filter(n=>!assignedInPhase2.has(n)&&!data().reserve.includes(n)&&!data().mobile.includes(n))})).filter(x=>x.players.length);
+}
+function assigned(name,phase){return data().reserve.includes(name)||data().mobile.includes(name)||explicitAssignment(name,phase)||(phase===2&&explicitAssignment(name,1))}
+// Roster indicators: explicit assignment (including shared reserve/mobile),
+// inherited Phase 1 position in Phase 2, or no assignment.
+function playerAssignmentStatus(name,phase){
+ if(data().reserve.includes(name)||data().mobile.includes(name)||explicitAssignment(name,phase))return 'assigned';
+ if(phase===2&&explicitAssignment(name,1))return 'holding';
+ return 'unassigned';
+}
+const DS_POSITION_CODES={h1:'H1',h2:'H2',h3:'H3',h4:'H4',r1:'OR1',r2:'OR2',info:'IC',sci:'SH',silo:'NS',ars:'ARS',merc:'MF',mobile:'KT',reserve:'RES'};
+function playerPosition(name,phase){
+ if(data().reserve.includes(name))return 'reserve';
+ if(data().mobile.includes(name))return 'mobile';
+ const find=ph=>Object.keys(plan(ph)).find(id=>Array.isArray(plan(ph)[id])&&plan(ph)[id].includes(name));
+ return find(phase)||(phase===2?find(1):null)||null;
+}
+function assignmentIndicator(name,phase){
+ const status=playerAssignmentStatus(name,phase),id=playerPosition(name,phase);
+ const symbol=DS_POSITION_CODES[id]||'—';
+ const description=dsStatusLabel(status)+(id?' · '+(['mobile','reserve'].includes(id)?tr(id):dsZoneLabel(id)):'');
+ return '<span class="ds-player-status ds-player-status--'+status+'" title="'+esc(description)+'" aria-label="'+esc(description)+'">'+symbol+'</span>';
+}
+
+function dsRenderStatusLegend(){
+ const el=document.getElementById('ds-status-legend');if(!el)return;
+ const details=document.getElementById('ds-nomenclature');
+ if(!details.dataset.ready){
+  details.dataset.ready='1';
+  try{details.open=localStorage.getItem('ldr1.ds.nomenclature.open')!=='0'}catch{}
+  details.addEventListener('toggle',()=>{try{localStorage.setItem('ldr1.ds.nomenclature.open',details.open?'1':'0')}catch{}});
+ }
+ const entries=[['H1–H4',tr('hospital')],['OR1–OR2',tr('refinery')],['IC',tr('info')],['SH',tr('science')],['NS',tr('silo')],['ARS',tr('arsenal')],['MF',tr('merc')],['KT','Kill Team · '+tr('mobile')],['RES',tr('reserve')]];
+ document.getElementById('ds-code-legend').innerHTML=entries.map(([code,label])=>'<span><b dir="ltr">'+esc(code)+'</b> · '+esc(label)+'</span>').join('');
+ el.innerHTML=['assigned','holding','unassigned'].map(status=>'<span><span class="ds-player-status ds-player-status--'+status+'" aria-hidden="true">●</span> '+esc(dsStatusLabel(status))+'</span>').join('');
+}
+
+
+function place(name,phase,id){
+if(!data().players.includes(name))return;
+if(window.dsOfficialOnlyReserve?.(name)&&id!=='reserve'){window.dsOfficialNoRosterEdit?.();return}
+if(id==='reserve'||id==='mobile'){
+ for(const ph of [1,2])for(const k of Object.keys(plan(ph)))plan(ph)[k]=(plan(ph)[k]||[]).filter(n=>n!==name);
+ data().reserve=data().reserve.filter(n=>n!==name);data().mobile=data().mobile.filter(n=>n!==name);
+ data()[id].push(name);
+}else{
+ data().reserve=data().reserve.filter(n=>n!==name);data().mobile=data().mobile.filter(n=>n!==name);
+ let p=plan(phase);for(const k of Object.keys(p))p[k]=(p[k]||[]).filter(n=>n!==name);
+ if(id){p[id]=p[id]||[];p[id].push(name)}
+}
+selected=null;save()}
+function unreserve(name){if(window.dsOfficialMemberIsBackup?.(name)){window.dsOfficialNoRosterEdit?.();return}data().reserve=data().reserve.filter(n=>n!==name);selected=null;save()}
+function unmobile(name){data().mobile=data().mobile.filter(n=>n!==name);selected=null;save()}
+function forgetPlayer(name){
+ const d=data();
+ d.players=d.players.filter(n=>n!==name);
+ for(const phase of [1,2])for(const zone of Object.keys(d.plans[phase]))d.plans[phase][zone]=(d.plans[phase][zone]||[]).filter(n=>n!==name);
+ d.reserve=d.reserve.filter(n=>n!==name);
+ d.mobile=d.mobile.filter(n=>n!==name);
+ if(selected===name)selected=null;
+}
+function removePlayer(name){window.dsOfficialNoRosterEdit?.();return;
+ if(!confirm(tr('removeConfirm',{name,team})))return;
+ forgetPlayer(name);save();
+}
+function resetPlayers(){window.dsOfficialNoRosterEdit?.();return;
+ if(!data().players.length)return;
+ if(!confirm(tr('resetConfirm',{team})))return;
+ data().players=[];data().plans={1:{},2:{}};data().reserve=[];data().mobile=[];selected=null;
+ save();
+}
+function resetBoard(){if(confirm(tr('clearConfirm'))){data().plans={1:{},2:{}};data().reserve=[];data().mobile=[];save()}}
+function updateOrders(){window.dsOfficialOrders?.()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportLabel(label){return document.documentElement.dataset.ldrTheme==='purple'?label:label.replace(/^[^\p{L}\p{N}]+/u,'')}
+function phaseTxt(phase){
+ return [tr('statsPhase'+phase).toUpperCase()+' — '+tr(phase===1?'start':'reinforcements'),
+ ...zones(phase).map(([id,label])=>label+': '+((plan(phase)[id]||[]).join(', ')||'—')),
+ ...(phase===2?[tr('holdingExport')+':',...(inheritedPositions().length?inheritedPositions().map(x=>x.label+': '+x.players.join(', ')):['—'])]:[]),
+ tr('unassigned')+': '+(data().players.filter(n=>!assigned(n,phase)).join(', ')||'—')].join('\n')
+}
+function txt(){
+ const names=[...data().players].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base',numeric:true}));
+ const code=(name,phase)=>{const c=DS_POSITION_CODES[playerPosition(name,phase)]||'—';return playerAssignmentStatus(name,phase)==='holding'?c+'*':c};
+ const entries=[['H1–H4',tr('hospital')],['OR1–OR2',tr('refinery')],['IC',tr('info')],['SH',tr('science')],['NS',tr('silo')],['ARS',tr('arsenal')],['MF',tr('merc')],['KT','Kill Team · '+tr('mobile')],['RES',tr('reserve')],['—',dsStatusLabel('unassigned')],['*',dsStatusLabel('holding')]];
+ const lines=['LDR1 — DESERT STORM | '+tr('phaseLabel',{team}),'',...names.map(name=>name+' | P1 '+code(name,1)+' | P2 '+code(name,2)),'',tr('nomenclature').toUpperCase(),...entries.map(([c,label])=>c+' — '+label)];
+ if(data().orders)lines.push('',tr('commander')+':',data().orders);
+ return lines.join('\n');
+}
+function renderBoard(phase){const b=document.getElementById('board'+phase);b.innerHTML='';for(const [id,label,description] of zones(phase)){let e=document.createElement('div');e.className='zone';e.innerHTML='<strong class="ds-zone-heading">'+dsIcon(dsZoneIconName(id))+'<span class="ds-zone-label">'+esc(dsCleanLabel(label))+'</span></strong><div class="items"></div>';e.onclick=()=>{if(selected)place(selected,phase,id)};e.ondragover=ev=>{ev.preventDefault();e.classList.add('over')};e.ondragleave=()=>e.classList.remove('over');e.ondrop=ev=>{ev.preventDefault();e.classList.remove('over');place(ev.dataTransfer.getData('text/plain'),phase,id)};const list=e.querySelector('.items');for(const name of plan(phase)[id]||[]){const pill=document.createElement('span');pill.className='token';pill.textContent=name+' ×';pill.title=tr('remove');pill.onclick=ev=>{ev.stopPropagation();place(name,phase,null)};list.appendChild(pill)}b.appendChild(e)}document.getElementById('phase'+phase+'stat').textContent=data().players.filter(n=>assigned(n,phase)).length+'/'+data().players.length+' '+tr('assigned')}
+function renderCarryover(){
+ const el=document.getElementById('carryoverItems');el.innerHTML='';
+ const positions=inheritedPositions();
+ if(!positions.length){el.innerHTML='<div class="none">'+esc(tr('noHolding'))+'</div>';return}
+ for(const x of positions){const div=document.createElement('div');div.className='carry-item';const label=document.createElement('strong');label.innerHTML=dsIcon(dsZoneIconName(x.id))+esc(dsCleanLabel(x.label))+' : ';div.appendChild(label);div.appendChild(document.createTextNode(x.players.join(', ')));el.appendChild(div)}
+}
+function renderMobile(){
+ const el=document.getElementById('mobile');
+ el.innerHTML='<div class="reserve-heading"><strong>'+dsIcon('mobile')+esc(tr('mobile'))+'</strong><span class="pill">'+data().mobile.length+' '+esc(tr('playersCount'))+'</span></div><div class="items"></div>';
+ el.onclick=()=>{if(selected)place(selected,1,'mobile')};
+ el.ondragover=ev=>{ev.preventDefault();el.classList.add('over')};
+ el.ondragleave=()=>el.classList.remove('over');
+ el.ondrop=ev=>{ev.preventDefault();el.classList.remove('over');place(ev.dataTransfer.getData('text/plain'),1,'mobile')};
+ const items=el.querySelector('.items');
+ for(const name of data().mobile){const pill=document.createElement('span');pill.className='token';pill.textContent=name+' ×';pill.title=tr('remove');pill.onclick=ev=>{ev.stopPropagation();unmobile(name)};items.appendChild(pill)}
+}
+function renderReserve(){
+ const el=document.getElementById('reserve');
+ el.innerHTML='<div class="reserve-heading"><strong>'+dsIcon('reserve')+esc(tr('reserve'))+'</strong><span class="pill">'+data().reserve.length+' '+esc(tr('playersCount'))+'</span></div><div class="items"></div>';
+ el.onclick=()=>{if(selected)place(selected,1,'reserve')};
+ el.ondragover=ev=>{ev.preventDefault();el.classList.add('over')};
+ el.ondragleave=()=>el.classList.remove('over');
+ el.ondrop=ev=>{ev.preventDefault();el.classList.remove('over');place(ev.dataTransfer.getData('text/plain'),1,'reserve')};
+ const items=el.querySelector('.items');
+ for(const name of data().reserve){const pill=document.createElement('span');pill.className='token';pill.textContent=name+' ×';pill.title=tr('remove');pill.onclick=ev=>{ev.stopPropagation();unreserve(name)};items.appendChild(pill)}
+}
+window.addEventListener('ldr1-theme-changed',()=>{const el=document.getElementById('export');if(el)el.value=txt()});
+function render(){for(const t of ['A','B'])document.getElementById(t.toLowerCase()).classList.toggle('active',team===t);document.getElementById('planLabel').textContent=tr('phaseLabel',{team});document.getElementById('orders').value=data().orders;let p1=data().players.filter(n=>assigned(n,1)).length,p2=data().players.filter(n=>assigned(n,2)).length;document.getElementById('roster-count').textContent=data().players.length;document.getElementById('roster-count').title=data().players.length+' '+tr('playersCount');const r=document.getElementById('roster');r.innerHTML='';for(const name of [...data().players].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base',numeric:true}))){let e=document.createElement('div');e.className='player'+(selected===name?' selected':'');e.draggable=true;e.innerHTML='<strong>'+esc(name)+'</strong><small>P1 '+assignmentIndicator(name,1)+' · P2 '+assignmentIndicator(name,2)+'</small>';const remove=document.createElement('button');remove.type='button';remove.className='remove-player';remove.textContent='×';remove.title=tr('remove')+' '+name;remove.setAttribute('aria-label',tr('remove')+' '+name);remove.draggable=false;remove.onclick=ev=>{ev.stopPropagation();removePlayer(name)};remove.onmousedown=ev=>ev.stopPropagation();e.appendChild(remove);e.onclick=()=>{selected=(selected===name?null:name);render()};e.ondragstart=ev=>{if(ev.target===remove){ev.preventDefault();return}ev.dataTransfer.setData('text/plain',name)};r.appendChild(e)}dsFilterPlayers();dsRenderStatusLegend();renderBoard(1);renderBoard(2);renderCarryover();renderMobile();renderReserve();document.getElementById('export').value=txt()}
+async function copyPlan(){let val=txt();try{await navigator.clipboard.writeText(val);alert(tr('copied'))}catch{let t=document.getElementById('export');t.select();document.execCommand('copy');alert(tr('selectedCopied'))}}
+function downloadPlan(){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([txt()],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='LDR1_DS_equipe_'+team+'_2_phases.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function saveAssignmentsImage(){
+ const section=document.getElementById('assignmentsPanel');
+ if(!section){alert(tr('notFound'));return}
+ if(typeof html2canvas!=='function'){alert(tr('libraryError'));return}
+ const choice=document.getElementById('ds-export-language')?.value||'en';
+ const original=dsLanguage;
+ const commanderNotes=(document.getElementById('orders')?.value||'').trim();
+ // Only the exported board changes language; the page's preference remains untouched.
+ const chosen=choice;
+ const content={assignments:document.querySelector('#assignmentsPanel h2 [data-ds-text]'),phase1:document.querySelector('#assignmentsPanel [data-ds-text="phase1"]'),phase2:document.querySelector('#assignmentsPanel [data-ds-text="phase2"]'),holding:document.querySelector('#assignmentsPanel [data-ds-text="holding"]')};
+ const oldDir=document.documentElement.dir;
+ const planLabel=document.getElementById('planLabel');
+ try{
+   dsLanguage=DS_LOCALES[chosen]?chosen:'en';
+   if(planLabel)planLabel.textContent=tr('phaseLabel',{team});
+   for(const node of Object.values(content))if(node)node.textContent=tr(node.dataset.dsText);
+   renderBoard(1);renderBoard(2);renderCarryover();renderMobile();renderReserve();
+   // Build the exported board with a fixed desktop layout, even when the user is on mobile.
+   // html2canvas clones the DOM: the responsive mobile layout must not change the PNG.
+   // Wait for local building artwork before capturing the board.
+   await Promise.all(Array.from(section.querySelectorAll('img.ds-building-icon'),img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()));
+   const boardCanvas=await html2canvas(section,{
+     backgroundColor:null,scale:2,useCORS:true,logging:false,
+     windowWidth:1200,scrollX:0,scrollY:0,
+     onclone:doc=>{
+       const exported=doc.getElementById('assignmentsPanel');
+       if(!exported)return;
+       exported.querySelector('#ds-clear-footer')?.remove();
+       exported.querySelectorAll('img.ds-building-icon').forEach(img=>{img.src=img.getAttribute('src').replace(/\.webp$/,'.png')});
+       // Detach the export clone from the phone's one-column grid and viewport offsets.
+       exported.style.setProperty('position','fixed','important');
+       exported.style.setProperty('left','0','important');
+       exported.style.setProperty('top','0','important');
+       exported.style.setProperty('margin','0','important');
+       exported.style.setProperty('transform','none','important');
+       exported.style.setProperty('width','840px','important');
+       exported.style.setProperty('min-width','840px','important');
+       exported.style.setProperty('max-width','840px','important');
+       exported.style.setProperty('height','auto','important');
+       exported.style.setProperty('max-height','none','important');
+       exported.style.setProperty('overflow','visible','important');
+       const phases=exported.querySelector('.dual-board');
+       if(phases){
+         phases.style.setProperty('display','grid','important');
+         phases.style.setProperty('grid-template-columns','repeat(2, minmax(0, 1fr))','important');
+       }
+       exported.querySelectorAll('.board').forEach(grid=>{
+         grid.style.setProperty('display','grid','important');
+         grid.style.setProperty('grid-template-columns','repeat(2, minmax(0, 1fr))','important');
+       });
+       // Slightly taller building cards produce a naturally portrait-shaped board.
+       // Avoid distorting the final PNG or adding large bands above and below.
+       exported.querySelectorAll('.board > .zone').forEach(card=>{
+         card.style.setProperty('min-height','126px','important');
+       });
+       // Remove editing controls from the image, never from the interactive planner.
+       exported.querySelectorAll('.token').forEach(pill=>{
+         pill.textContent=pill.textContent.replace(/\s×$/, '');
+       });
+       if(commanderNotes){
+         const notesBox=doc.createElement('section');
+         notesBox.className='ds-export-notes';
+         notesBox.style.cssText=[
+           'margin-top:16px','padding:15px 17px',
+           'border:1px solid var(--ldr-edge)',
+           'border-left:4px solid var(--ldr-accent)',
+           'border-radius:11px','background:var(--ldr-panel-deep)',
+           'box-sizing:border-box','width:100%'
+         ].join(';');
+         const title=doc.createElement('h4');
+         title.textContent=tr('notes');
+         title.style.cssText=[
+           'margin:0 0 9px','font-size:16px','font-weight:800',
+           'color:var(--ldr-text)','line-height:1.35'
+         ].join(';');
+         const notesContent=doc.createElement('div');
+         notesContent.style.cssText=[
+           'white-space:pre-wrap','overflow-wrap:anywhere',
+           'line-height:1.5','font-size:14px','color:var(--ldr-text)'
+         ].join(';');
+         notesContent.textContent=commanderNotes;
+         notesBox.append(title,notesContent);
+         exported.appendChild(notesBox);
+       }
+     }
+   });
+   // Produce the same portrait 4:5 image (1080 × 1350) on desktop and mobile.
+   // Fit the complete board rather than cropping names or reserve assignments.
+   const canvas=document.createElement('canvas');
+   canvas.width=1080;canvas.height=1350;
+   const ctx=canvas.getContext('2d');
+   if(!ctx)throw new Error('Canvas 2D context unavailable');
+   const computed=getComputedStyle(section);
+   const bg=computed.backgroundColor;
+   ctx.fillStyle=bg&&bg!=='rgba(0, 0, 0, 0)'&&bg!=='transparent'?bg:(getComputedStyle(document.body).backgroundColor||'#171a20');
+   ctx.fillRect(0,0,canvas.width,canvas.height);
+   const margin=28;
+   const factor=Math.min((canvas.width-2*margin)/boardCanvas.width,(canvas.height-2*margin)/boardCanvas.height);
+   const drawWidth=Math.round(boardCanvas.width*factor);
+   const drawHeight=Math.round(boardCanvas.height*factor);
+   const drawX=Math.round((canvas.width-drawWidth)/2);
+   const drawY=Math.round((canvas.height-drawHeight)/2);
+   ctx.imageSmoothingEnabled=true;
+   ctx.imageSmoothingQuality='high';
+   ctx.drawImage(boardCanvas,drawX,drawY,drawWidth,drawHeight);
+   const stamp=new Date().toISOString().slice(0,19).replace(/[T:]/g,'-');
+   const filename='LDR1-DS-Team'+team+'-'+dsLanguage+'-'+stamp+'.png';
+   await window.ldr1DSDownloadCanvas(canvas,filename);
+ }catch(err){console.error(err);alert(tr('exportError'))}
+ finally{
+   dsLanguage=original;document.documentElement.dir=oldDir;
+   if(planLabel)planLabel.textContent=tr('phaseLabel',{team});
+   for(const node of Object.values(content))if(node)node.textContent=tr(node.dataset.dsText);
+   renderBoard(1);renderBoard(2);renderCarryover();renderMobile();renderReserve();
+ }
+}
+(function(){
+ const sel=document.getElementById('ds-export-language');
+ if(!sel)return;
+ try{const saved=localStorage.getItem('ldr1_ds_export_language');sel.value=(saved&&saved!=='auto'&&Array.from(sel.options).some(o=>o.value===saved))?saved:'en'}catch{sel.value='en'}
+ sel.addEventListener('change',()=>{try{localStorage.setItem('ldr1_ds_export_language',sel.value)}catch{}});
+ const words={fr:'Langue du PNG',en:'PNG language',ko:"PNG 언어","sr":"PNG jezik",de:'PNG-Sprache',es:'Idioma del PNG',pt:'Idioma do PNG',pl:'Język PNG',ro:'Limba PNG',cs:'Jazyk PNG',ar:'لغة الصورة'};
+ const label=document.querySelector('[data-ds-export-label]');
+ function update(){const lang=dsResolveLanguage();label.textContent=words[lang]||words.en}
+ update();document.querySelector('.ldr-global-nav select')?.addEventListener('change',()=>setTimeout(update,0));
+})();
+
+
+dsApplyLanguage();dsSetSearchLanguage();
+</script><script src="/scripts/core/ldr1-navigation.js?v=2.1.17&r=lot-a-recette-1"></script><script>
+(function(){
+ const langSelect=document.querySelector('.ldr-global-nav select');
+ if(!langSelect||!window.LDR1_LANG)return;
+ langSelect.value=window.LDR1_LANG.get();
+ langSelect.addEventListener('change',()=>{window.LDR1_LANG.set(langSelect.value);dsApplyLanguage();dsSetSearchLanguage()});
+})();
+</script><script src="/scripts/desert-storm/ldr1-ds-official-i18n.js?v=2.1.17&r=3"></script><link rel="stylesheet" href="/styles/ldr1-t1.css?v=2.1.17&r=4"><script src="/scripts/desert-storm/ldr1-ds-preassign.js?v=2.1.17&r=2"></script><script src="/scripts/members/ldr1-t1-i18n.js?v=2.1.17&r=3"></script><script src="/scripts/desert-storm/ldr1-ds-identity.js?v=2.1.17"></script><script src="/scripts/members/ldr1-absences.js?v=2.1.17"></script><script src="/scripts/desert-storm/ldr1-ds-official.js?v=2.1.17&r=2&r=lot-a-recette-1"></script><script src="/scripts/core/ldr1-themes.js?v=2.1.17&r=3"></script><script>(function(){
+ const details=document.getElementById('official-compose-details');
+ const trigger=document.getElementById('official-compose-trigger');
+ const backdrop=document.getElementById('official-compose-backdrop');
+ const assignTrigger=document.getElementById('official-assign-trigger');
+ if(!details||!trigger)return;
+ let lastFocus=null;
+ function setCompositionView(open, restoreFocus=false){
+  details.open=open;
+  document.body.classList.toggle('official-composition-view',open);
+  document.body.classList.toggle('official-drawer-open',false);
+  document.body.classList.toggle('official-composition-collapsed',!open);
+  trigger.setAttribute('aria-pressed',String(open));
+  assignTrigger.setAttribute('aria-pressed',String(!open));
+  if(backdrop)backdrop.hidden=true;
+  if(restoreFocus)(open?trigger:assignTrigger).focus();
+ }
+ window.dsOfficialSetCompositionView=setCompositionView;
+ setCompositionView(false);
+ trigger.addEventListener('click',()=>setCompositionView(true));
+ assignTrigger.addEventListener('click',()=>setCompositionView(false));
+ details.querySelector('summary')?.addEventListener('click',e=>{
+  if(details.open){e.preventDefault();setCompositionView(false,true);}
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&details.open){e.preventDefault();setCompositionView(false,true);}
+ });
+ // The PNG exporter captures Assignments; temporarily expose the plan if
+ // a user exports while browsing Composition, then restore their chosen view.
+ const originalExport=window.saveAssignmentsImage;
+ if(typeof originalExport==='function'){
+  window.saveAssignmentsImage=async function(...args){
+   const fromComposition=details.open;
+   if(fromComposition)setCompositionView(false);
+   try{return await originalExport.apply(this,args);}
+   finally{if(fromComposition)setCompositionView(true);}
+  };
+ }
+})();
+(function(){
+ const board=document.getElementById('assignmentsPanel');
+ if(!board)return;
+ const sync=()=>document.documentElement.style.setProperty('--ds-board-height',Math.max(390,Math.ceil(board.getBoundingClientRect().height))+'px');
+ if('ResizeObserver' in window)new ResizeObserver(sync).observe(board);
+ window.addEventListener('resize',sync);
+ requestAnimationFrame(sync);
+})();
+</script><script src="/scripts/desert-storm/ds-tactical.js?v=2.1.17&r=3"></script><style>
+.ds-map-controls{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.ds-map-controls button:last-child{margin-left:auto}.ds-map-controls button.active{background:#afc7df;color:#17283a}.ds-map-scroll{overflow:auto;max-width:100%;margin-bottom:10px}.ds-map-scroll[hidden]{display:none!important}.ds-live-map{position:relative;min-width:780px;aspect-ratio:1800/1080;background:url('assets/icons/ds/desert-arena.jpg') center/100% 100%;border-radius:8px;overflow:hidden}.ds-live-tile{position:absolute;width:16%;transform:translate(-50%,-34%);text-align:center;cursor:pointer;z-index:1}.ds-live-tile:hover,.ds-live-tile:focus-within{z-index:3}.ds-live-tile img{width:55%;display:block;margin:auto}.ds-live-label{background:#29231df5;border:1px solid #d9aa62;border-radius:6px;color:white;padding:3px;display:grid;gap:2px;max-height:105px;overflow:auto}.ds-live-label strong{font-size:11px;color:#ffd28b}.ds-live-name{font-size:11px!important;padding:2px!important;white-space:normal;overflow-wrap:anywhere;color:white!important;background:#493c30!important}.ds-live-locked{cursor:default}.ds-live-locked img{filter:grayscale(1);opacity:.55}.ds-live-tile.over .ds-live-label{outline:3px solid #9bdcff}
+
+.ds-image-export > button.ds-map-export{display:block;width:100%;min-height:44px;margin:0;font-weight:600;background:var(--ldr-panel);color:var(--ldr-text);border:1px solid var(--ldr-edge);}
+.ds-image-export > button.ds-map-export.ds-export-active{background:var(--ldr-accent,#afc7df)!important;color:var(--ldr-bg,#17283a)!important;border-color:var(--ldr-accent,#afc7df)!important;}
+</style><script src="/scripts/desert-storm/ds-interactive.js?v=2.1.17&r=3"></script><script src="/scripts/core/ldr1-version.js?v=2.1.17&r=3"></script><script src="/scripts/events/ldr1-clock.js?v=2.1.17&r=5"></script><script src="/scripts/members/ldr1-member-views.js?v=2.1.17&r=5"></script><script src="/scripts/core/ldr1-portal-routes.js?v=2.1.17"></script><script src="/scripts/admin/ldr1-admin-navigation.js?v=2.1.17&r=profile"></script><style>
+.ds-touch-assign{display:none}
+@media(max-width:680px){
+ .ds-touch-assign{display:grid;gap:8px;padding:12px;border:1px solid var(--ldr-edge);border-radius:10px;margin-bottom:12px;min-width:0}
+ .ds-touch-assign select,.ds-touch-assign button{width:100%;min-height:44px;font-size:16px;min-width:0}
+ .ds-map-controls button{min-height:44px;flex:1 1 40%;white-space:normal}
+ .ds-map-controls button:last-child{margin-left:0}
+ .dual-board{grid-template-columns:minmax(0,1fr)!important}
+ .official-member-table{display:block;min-width:0!important;width:100%}
+ .official-member-table thead{display:none}
+ .official-member-table tbody{display:grid;gap:8px}
+ .official-member-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ldr-edge);border-radius:9px;padding:8px;gap:4px}
+ .official-member-table tbody th:first-child{grid-column:1/-1;min-width:0;overflow-wrap:anywhere;border:0}
+ .official-member-table td{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;text-align:start;border:0;padding:4px;min-height:44px}
+ .official-member-table td::before{content:attr(data-role-label);font-size:12px;overflow-wrap:anywhere}
+ .official-member-table input[type=radio]{flex:none;width:24px;height:24px;margin:0}
+ body.ds-official-admin.official-composition-view .official-roster-scroll{max-height:none!important;overflow:visible!important}
+}
+</style><style>
+@media(min-width:681px){.ds-live-map{margin-inline:auto}.ds-touch-assign{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px}.ds-touch-assign select{min-width:0;max-width:100%}}
+@media(max-width:680px){.official-member-table td[data-role="a_main"]{grid-row:2;grid-column:1}.official-member-table td[data-role="b_main"]{grid-row:2;grid-column:2}.official-member-table td[data-role="a_backup"]{grid-row:3;grid-column:1}.official-member-table td[data-role="b_backup"]{grid-row:3;grid-column:2}.official-member-table td[data-role="none"]{grid-row:4;grid-column:1/-1;border-top:1px solid var(--ldr-edge);justify-content:center;gap:12px}}
+</style><style>.ds-map-scroll{max-height:70vh;overscroll-behavior:contain}.ds-zoom-controls{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto}.ds-zoom-controls button{min-width:40px;margin:0!important}.ds-live-map{margin-inline:auto}</style><style>.ds-nomenclature{margin-top:10px;border:1px solid var(--ldr-edge);border-radius:8px;padding:8px;font-size:11px;color:var(--sub)}.ds-nomenclature summary{cursor:pointer;font-weight:600;color:var(--ldr-text);padding:4px 0}.ds-code-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:5px;margin-top:8px;overflow-wrap:anywhere}.ds-code-legend b{color:var(--ldr-accent);white-space:nowrap}.ds-nomenclature .ds-status-legend{border-top:1px solid var(--ldr-edge);padding-top:7px}</style><style>
+/* v2.0.5 — adapt the composition table to the panel, not the viewport. */
+body.ds-official-admin.official-composition-view #official-admin-area{container-type:inline-size;}
+body.ds-official-admin .official-member-table{width:100%;min-width:0!important;table-layout:fixed;}
+body.ds-official-admin .official-member-table :is(th,td){min-width:0!important;padding:7px 4px;overflow-wrap:anywhere;}
+body.ds-official-admin .official-member-table thead th{white-space:normal;line-height:1.2;}
+body.ds-official-admin .official-member-table th:first-child{width:26%;text-align:start;}
+body.ds-official-admin .official-member-table tbody th:first-child{overflow-wrap:anywhere;}
+body.ds-official-admin.official-composition-view .official-roster-scroll{min-width:0;max-width:100%;}
+@container (max-width:540px){
+ .official-member-table{display:block;min-width:0!important;width:100%}
+ .official-member-table thead{display:none}
+ .official-member-table tbody{display:grid;gap:8px}
+ .official-member-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ldr-edge);border-radius:9px;padding:8px;gap:4px}
+ .official-member-table tbody th:first-child{grid-column:1/-1;min-width:0;overflow-wrap:anywhere;border:0}
+ .official-member-table td{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;text-align:start;border:0;padding:4px;min-height:44px}
+ .official-member-table td::before{content:attr(data-role-label);font-size:12px;overflow-wrap:anywhere}
+ .official-member-table input[type=radio]{flex:none;width:24px;height:24px;margin:0}
+ body.ds-official-admin.official-composition-view .official-roster-scroll{max-height:none!important;overflow:visible!important}
+ .official-member-table th:first-child{width:auto!important;}
+.official-member-table td[data-role="a_main"]{grid-row:2;grid-column:1}.official-member-table td[data-role="b_main"]{grid-row:2;grid-column:2}.official-member-table td[data-role="a_backup"]{grid-row:3;grid-column:1}.official-member-table td[data-role="b_backup"]{grid-row:3;grid-column:2}.official-member-table td[data-role="none"]{grid-row:4;grid-column:1/-1;border-top:1px solid var(--ldr-edge);justify-content:center;gap:12px}
+}
+@media(max-width:680px){.official-member-table th:first-child{width:auto!important;}}
+</style>
+<style id="ldr-r5-ds-align">
+body.ds-official-admin .official-view-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,760px);box-sizing:border-box;align-items:stretch;gap:8px;margin-inline:auto;}
+body.ds-official-admin .official-view-tabs button{min-width:0;min-height:46px;white-space:normal;overflow-wrap:anywhere;display:flex;justify-content:center;align-items:center;gap:5px;text-align:center;}
+body.ds-official-admin .ds-assignment-toolbar{display:flex;justify-content:center!important;align-items:center!important;gap:8px!important;flex-wrap:wrap;}
+body.ds-official-admin .ds-assignment-toolbar .ds-team-switch{box-sizing:border-box;min-height:50px;flex:0 0 auto;align-items:center;}
+body.ds-official-admin .ds-assignment-toolbar .ds-team-switch button:is(#a,#b){min-height:40px;min-width:44px;padding:6px 12px;}
+body.ds-official-admin #official-preassign{box-sizing:border-box;min-height:50px;margin:0!important;flex:0 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:8px 14px;}
+</style></body></html>

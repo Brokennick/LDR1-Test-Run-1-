@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head><meta name="robots" content="noindex, nofollow">
+  <base href="/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LDR1 — Performance</title>
+  <link rel="stylesheet" href="/styles/ldr1-train.css?v=2.1.17&r=activity-1">
+  <link rel="stylesheet" href="/styles/ldr1-admin-navigation.css?v=2.1.17&r=5">
+  <link rel="stylesheet" href="/styles/ldr1-themes.css?v=2.1.17&r=3">
+  <link rel="stylesheet" href="/styles/ldr1-performance.css?v=2.1.17&r=lot-a-dev">
+  <script src="/scripts/vendor/supabase-js-2.120.0.js"></script>
+  <script src="supabase-config.js?v=2.1.17&r=final"></script>
+  <script src="/scripts/core/ldr1-db.js?v=2.1.17&r=activity-1"></script>
+  <script src="/scripts/core/ldr1-language.js?v=2.1.17&r=3"></script>
+  <script src="/scripts/admin/ldr1-r4-auth.js?v=2.1.17&r=lot-a-recette-1"></script>
+  <script src="/scripts/admin/ldr1-performance-i18n.js?v=2.1.17&r=final" defer></script>
+  <script src="/scripts/admin/ldr1-ocr-archives.js?v=2.1.17&r=3" defer></script>
+  <script src="/scripts/admin/ldr1-performance-stats.js?v=2.1.17&r=3" defer></script>
+  <script src="/scripts/members/ldr1-member-views.js?v=2.1.17&r=5"></script><script src="/scripts/members/ldr1-absences.js?v=2.1.17" defer></script><script src="/scripts/admin/ldr1-performance.js?v=2.1.17&r=5" defer></script>
+<link rel="stylesheet" href="/styles/ldr1-shell.css?v=2.1.17"><link rel="stylesheet" href="/styles/ldr1-design-system.css?v=2.1.17"><script src="/scripts/core/ldr1-portal-entry.js?v=2.1.17"></script></head>
+<body data-admin-screen="performance">
+  <main class="train-wrap">
+    <div class="admin-top ldr1-admin-utility">
+      <div class="ldr1-admin-left"><a class="ldr1-admin-return" data-performance-admin href="/admin/">← LDR1 Administration</a></div>
+      <div class="ldr1-admin-right">
+        <div class="admin-lang">
+          <label for="admin-lang"><span data-performance="language">Langue</span></label>
+          <select id="admin-lang">
+            <option value="auto">🌐 Auto</option><option value="fr">Français</option><option value="en">English</option>
+            <option value="de">Deutsch</option><option value="es">Español</option><option value="pt">Português</option>
+            <option value="pl">Polski</option><option value="ro">Română</option><option value="cs">Čeština</option><option value="ar">العربية</option><option value="sr">🇷🇸 Srpski</option><option value="ko">🇰🇷 한국어</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <h1 class="train-title">Performance</h1>
+    <a id="performance-member-return" href="/members/" hidden>← LDR1</a><a id="performance-return-ranking" hidden></a>
+    <p id="performance-status" class="train-alert" role="status">Connexion…</p>
+    <section id="login" class="train-card" hidden>
+      <h2 data-performance="signIn">Connexion administrateur</h2>
+      <form id="performance-login">
+        <label for="email" data-performance="loginName">Pseudo LDR1</label>
+        <input id="email" type="text" autocomplete="username" required>
+        <label for="password" data-performance="password">Mot de passe</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button type="submit" data-performance="connect">Se connecter</button>
+      </form>
+    </section>
+    <section id="performance-change" class="train-card" hidden></section>
+    <div id="performance-app" hidden>
+      <nav id="member-performance-tabs" class="member-performance-tabs" hidden></nav>
+      <nav class="performance-tabs" id="admin-performance-tabs">
+        <button type="button" aria-pressed="true" data-performance-tab="player"><span aria-hidden="true">◉</span> <span data-performance="title">Performance joueur</span></button>
+        <button type="button" aria-pressed="false" data-performance-tab="alliance"><span aria-hidden="true">▥</span> <span data-performance="alliance">Performance alliance</span></button>
+        <button type="button" aria-pressed="false" data-performance-tab="archives" data-performance-admin><span aria-hidden="true">▣</span> <span data-performance="archivesTab">Archives OCR</span></button>
+      </nav>
+      <section id="performance-toolbar" class="train-card performance-controls">
+        <label><span data-performance="period">Période</span><select id="performance-period">
+          <option value="4" data-performance="weeks4">4 semaines</option>
+          <option value="12" data-performance="weeks12" selected>12 semaines</option>
+          <option value="26" data-performance="weeks26">26 semaines</option>
+          <option value="52" data-performance="weeks52">52 semaines</option>
+          <option value="all" data-performance="allTime">Tout l’historique</option>
+        </select></label>
+          <label id="performance-reference-label" hidden><span data-performance="week">Semaine</span><select id="performance-reference"></select></label>
+        <label data-performance-player-control><span data-performance="search">Rechercher un pseudo</span><input id="performance-search" type="search" autocomplete="off"></label>
+        <label data-performance-player-control><span data-performance="player">Joueur</span><select id="performance-member"></select></label>
+        <label data-performance-player-control><input id="performance-former" type="checkbox"><span data-performance="former">Afficher les joueurs partis</span></label>
+      </section>
+      <section id="performance-panel-archives" hidden><details class="train-card" id="performance-archives"></details></section>
+      <section id="performance-panel-alliance" hidden>
+        <div id="performance-collective" class="performance-grid"></div>
+        <div class="train-card performance-controls performance-members-controls">
+          <label><span data-performance="search">Pseudo</span><input type="search" id="performance-alliance-search"></label>
+          <label><span data-performance="grade">Grade</span><select id="performance-alliance-grade"><option value="" data-performance="all">Tous</option><option>R1</option><option>R2</option><option>R3</option><option>R4</option><option>R5</option></select></label>
+          <label><span data-performance="objective">Objectif</span><select id="performance-alliance-goal"><option value="" data-performance="all">Tous</option><option value="met" data-performance="met">Atteint</option><option value="missed" data-performance="missed">Non atteint</option></select></label>
+
+          <label><span data-performance="categoryView">Mode</span><select id="performance-alliance-mode"><option value="dons" data-performance="donations">Dons</option><option value="vs" data-performance="versus">VS</option><option value="both" data-performance="comparison">Comparatif</option></select></label>
+          <label><input id="performance-alliance-former" type="checkbox"> <span data-performance="former">Afficher les joueurs partis</span></label>
+          <label><input id="performance-alliance-empty" type="checkbox"> <span data-performance="showEmpty">Afficher les joueurs sans données</span></label>
+          <details><summary data-performance="columns">Colonnes</summary>
+            <label><input type="checkbox" data-member-column="success"> <span data-performance="success">Taux de réussite</span></label>
+            <label><input type="checkbox" data-member-column="comparable"> <span data-performance="comparable">Semaines comparables</span></label>
+          </details>
+          <label><span data-performance="threshold">Seuil de stabilité (%)</span><input id="performance-threshold" type="number" min="0" max="100" step="0.1"></label>
+        </div>
+        <div id="performance-alliance-members" class="train-card"></div>
+        <form id="performance-objectives" class="train-card performance-controls" hidden>
+          <label><span data-performance="objective">Objectif</span><select name="category"><option value="dons" data-performance="donations">Dons</option><option value="vs" data-performance="versus">VS</option></select></label>
+          <label><span data-performance="effectiveWeek">Semaine d’effet</span><input name="week" type="date" required></label>
+          <label><span data-performance="objectiveScore">Seuil (vide pour désactiver)</span><input name="score" type="number" min="0" step="1"></label>
+          <button type="submit" data-performance="save">Enregistrer</button>
+          <output id="performance-objective-status" role="status"></output>
+          <label><span data-performance="objectiveReason">Motif de la correction</span><input name="reason" minlength="8" maxlength="500"></label>
+          <div id="performance-objectives-log"></div>
+        </form>
+      </section>
+      <section id="performance-panel-player">
+      <p class="train-note" id="performance-selection-status" role="status"></p>
+      <div id="performance-details" hidden>
+        <section class="train-card" aria-labelledby="performance-name">
+          <h2 id="performance-name"><bdi></bdi></h2>
+          <dl id="performance-identity" class="performance-stats"></dl>
+          <p id="performance-identity-warning" class="train-note" hidden></p>
+        </section>
+        <div class="performance-grid">
+          <section class="train-card" aria-labelledby="performance-dons-label">
+            <h2 id="performance-dons-label" data-performance="donations">Dons</h2>
+            <div id="performance-dons"></div>
+          </section>
+          <section class="train-card" aria-labelledby="performance-vs-label">
+            <h2 id="performance-vs-label" data-performance="versus">VS</h2>
+            <div id="performance-vs"></div>
+          </section>
+        </div>
+        <section class="train-card" data-performance-admin aria-labelledby="performance-train-label">
+          <h2 id="performance-train-label" data-performance="train">Historique du train</h2>
+          <div id="performance-train"></div>
+        </section>
+        <section class="train-card" data-performance-admin aria-labelledby="performance-ds-label">
+          <h2 id="performance-ds-label" data-performance="desert">Desert Storm officiel</h2>
+          <p class="train-note" data-performance="desertNote">Configuration actuellement enregistrée. Elle indique une affectation prévue.</p>
+          <div id="performance-ds"></div>
+        </section>
+      </div>
+      </section>
+    </div>
+  </main>
+  <script src="/scripts/core/ldr1-themes.js?v=2.1.17&r=3"></script>
+  <script src="/scripts/events/ldr1-clock.js?v=2.1.17&r=5"></script>
+  <script src="/scripts/core/ldr1-version.js?v=2.1.17&r=3"></script>
+  <script src="/scripts/core/ldr1-portal-routes.js?v=2.1.17"></script><script src="/scripts/admin/ldr1-admin-navigation.js?v=2.1.17&r=profile"></script>
+</body>
+</html>
+
